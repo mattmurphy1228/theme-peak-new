@@ -1,0 +1,328 @@
+.card_badges_section {
+  margin-left: auto;
+  margin-right: auto;
+  width: 1400px;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 72px;
+  background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  margin-top: 368px;
+}
+.card_badges_section .name {
+  color: var(--color-text_color_primary);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 41px;
+  text-transform: uppercase;
+}
+.card_badges_section .paragraph {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  color: var(--color-text_color_primary);
+  margin-top: 19px;
+}
+.card_badges_section .badges_container {
+  width: 100%;
+  display: flex;
+  gap: 129px;
+  align-items: center;
+  margin-top: 72px;
+  flex-wrap: wrap;
+}
+.card_badges_section .badges_container .badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 31px;
+}
+.card_badges_section .badges_container .badge .badge_logo {
+  width: 164px;
+  height: 164px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 50%;
+  background: var(--color-background_gradient_1);
+}
+.card_badges_section .badges_container .badge .badge_logo .number {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+  border: 0.1428571429vw solid transparent;
+  top: 0;
+  left: 0;
+}
+.card_badges_section .badges_container .badge .badge_logo img {
+  width: 106px;
+  height: 100px;
+  object-fit: contain;
+}
+.card_badges_section .badges_container .badge .badge_desc {
+  display: block;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 29px;
+  color: var(--color-text_color_primary);
+  width: 298px;
+}
+.card_badges_section .cta_container {
+  margin-top: 71px;
+  display: flex;
+  align-items: center;
+  gap: 29px;
+}
+.card_badges_section .cta_container .cta_title {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 41px;
+  color: var(--color-shadow_color);
+  text-transform: uppercase;
+}
+.card_badges_section .cta_container .btn_cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 202px;
+  background: var(--color-background_gradient_2);
+  height: 47px;
+  border-radius: 10px;
+  color: var(--color-text_color_primary);
+  font-family: Kanit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+@media screen and (max-width: 1445px) {
+  .card_badges_section {
+    width: 91.4285714286vw;
+    display: flex;
+    flex-direction: column;
+    padding: 4vw 5.1428571429vw;
+    background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+    border: 0.1428571429vw solid transparent;
+    border-radius: 0.7142857143vw;
+    margin-top: 26.2857142857vw;
+  }
+  .card_badges_section .name {
+    color: var(--color-text_color_primary);
+    font-size: 2.2857142857vw;
+    font-weight: 600;
+    line-height: 2.9285714286vw;
+    text-transform: uppercase;
+  }
+  .card_badges_section .paragraph {
+    font-size: 1.1428571429vw;
+    font-weight: 400;
+    line-height: 1.7857142857vw;
+    color: var(--color-text_color_primary);
+    margin-top: 1.3571428571vw;
+  }
+  .card_badges_section .badges_container {
+    width: 100%;
+    display: flex;
+    gap: 9.2142857143vw;
+    align-items: center;
+    margin-top: 5.1428571429vw;
+  }
+  .card_badges_section .badges_container .badge {
+    display: flex;
+    align-items: center;
+    gap: 2.2142857143vw;
+  }
+  .card_badges_section .badges_container .badge .badge_logo {
+    width: 11.7142857143vw;
+    height: 11.7142857143vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: var(--color-background_gradient_1);
+  }
+  .card_badges_section .badges_container .badge .badge_logo .number {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 50%;
+    width: 3.4285714286vw;
+    height: 3.4285714286vw;
+    background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+    border: respDimDD(2) solid transparent;
+    top: 0;
+    left: 0;
+  }
+  .card_badges_section .badges_container .badge .badge_logo img {
+    width: 7.5714285714vw;
+    height: 7.1428571429vw;
+    object-fit: contain;
+  }
+  .card_badges_section .badges_container .badge .badge_desc {
+    display: block;
+    font-size: 1.7142857143vw;
+    font-weight: 400;
+    line-height: 2.0714285714vw;
+    color: var(--color-text_color_primary);
+    width: 21.2857142857vw;
+  }
+  .card_badges_section .cta_container {
+    margin-top: 5.0714285714vw;
+    display: flex;
+    align-items: center;
+    gap: 2.0714285714vw;
+  }
+  .card_badges_section .cta_container .cta_title {
+    font-size: 2.2857142857vw;
+    font-weight: 600;
+    line-height: 2.9285714286vw;
+    color: var(--color-shadow_color);
+    text-transform: uppercase;
+  }
+  .card_badges_section .cta_container .btn_cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 14.4285714286vw;
+    background: var(--color-background_gradient_2);
+    height: 3.3571428571vw;
+    border-radius: 0.7142857143vw;
+    color: var(--color-text_color_primary);
+    font-family: Kanit;
+    font-size: 1vw;
+    font-weight: 400;
+    line-height: 1.4285714286vw;
+    text-align: center;
+    text-transform: uppercase;
+    padding-left: 0.7142857143vw;
+    padding-right: 0.7142857143vw;
+  }
+}
+@media screen and (max-width: 550px) {
+  .card_badges_section {
+    width: 85vw;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 5.625vw 5.9375vw;
+    background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+    border: 0.3125vw solid transparent;
+    border-radius: 1.5625vw;
+    margin-top: 50vw;
+  }
+  .card_badges_section .name {
+    color: var(--color-text_color_primary);
+    font-size: 4.6875vw;
+    font-weight: 600;
+    line-height: 7.1875vw;
+    text-transform: uppercase;
+  }
+  .card_badges_section .paragraph {
+    font-size: 3.75vw;
+    font-weight: 400;
+    line-height: 5.625vw;
+    color: var(--color-text_color_primary);
+    margin-top: 10.3125vw;
+    order: 4;
+  }
+  .card_badges_section .badges_container {
+    width: 100%;
+    display: flex;
+    gap: 7.1875vw;
+    align-items: center;
+    margin-top: 6.875vw;
+    order: 2;
+    flex-direction: column;
+  }
+  .card_badges_section .badges_container .badge {
+    display: flex;
+    align-items: center;
+    gap: 2.8125vw;
+  }
+  .card_badges_section .badges_container .badge .badge_logo {
+    width: 21.875vw;
+    height: 21.875vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: var(--color-background_gradient_1);
+  }
+  .card_badges_section .badges_container .badge .badge_logo .number {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 50%;
+    width: 7.1875vw;
+    height: 7.1875vw;
+    background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+    border: respDimMD(1) solid transparent;
+    top: 0;
+    left: 0;
+  }
+  .card_badges_section .badges_container .badge .badge_logo img {
+    width: 13.4375vw;
+    height: 12.5vw;
+    object-fit: contain;
+  }
+  .card_badges_section .badges_container .badge .badge_desc {
+    display: block;
+    font-size: 4.6875vw;
+    font-weight: 400;
+    line-height: 5.625vw;
+    color: var(--color-text_color_primary);
+    width: 52.5vw;
+  }
+  .card_badges_section .cta_container {
+    margin-top: 9.6875vw;
+    display: flex;
+    align-items: start;
+    gap: 4.375vw;
+    order: 3;
+    flex-direction: column;
+  }
+  .card_badges_section .cta_container .cta_title {
+    font-size: 4.6875vw;
+    font-weight: 600;
+    line-height: 6.875vw;
+    color: var(--color-shadow_color);
+    text-transform: uppercase;
+  }
+  .card_badges_section .cta_container .btn_cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    background: var(--color-background_gradient_2);
+    height: 7.8125vw;
+    border-radius: 1.5625vw;
+    padding: 0.9375vw 4.375vw;
+    color: var(--color-text_color_primary);
+    font-family: Kanit;
+    font-size: 3.75vw;
+    font-weight: 400;
+    line-height: 5.3125vw;
+    text-align: center;
+    text-transform: uppercase;
+  }
+}

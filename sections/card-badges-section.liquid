@@ -1,0 +1,111 @@
+{{ 'card-badges-section.css' | asset_url | stylesheet_tag }}
+<div class="card_badges_section">
+  <h1 class="name">{{ section.settings.card_title }}</h1>
+  <p class="paragraph">
+    {{ section.settings.card_paragraph }}
+  </p>
+  <div class="badges_container">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'badge_block' -%}
+          <div class="badge">
+            <div class="badge_logo">
+              <span class="number">{{ forloop.index }}.</span
+              ><img src="{{ block.settings.badge_img | image_url }}" width="" height="">
+            </div>
+            <span class="badge_desc">{{ block.settings.badge_txt }}</span>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+  <div class="cta_container">
+    <span class="cta_title">{{ section.settings.card_footer_txt }}</span>
+    <a
+      class="btn_cta"
+      href="{{ section.settings.url_btn }}"
+    >
+      {{ section.settings.cta_card_title -}}
+    </a>
+  </div>
+</div>
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta{
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Card Badges Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "card_paragraph",
+      "label": "Card paragraph",
+      "default": "Wir möchten uns für Deine Treue auf diese Art bedanken und Deinen geschätzten Einkauf bei uns honorieren. Sammele mit jedem Deiner Einkäufe in unserem Online-Shop PEAK Bonuspunkte und sichere Dir attraktive Bonusartikel! Dabei entspricht 1 € Bestellwert 100 Punkten. Es gilt der Betrag nach Abzug von Rabatten. Versandkosten werden auch nicht berücksichtigt. Die gesammelten Punkte kannst Du anschließend ab Deinem nächsten Einkauf bei unseren ausgewählten Bonusartikeln einlösen und Dir somit hochwertige Prämien nach Wahl sichern. Die Auswahl der Bonusartikel findest Du hier."
+    },
+    {
+      "type": "text",
+      "id": "card_footer_txt",
+      "label": "Card footer text",
+      "default": "NOCH KEIN MITGLEID?"
+    },
+    {
+      "type": "text",
+      "id": "cta_button_txt",
+      "label": "Button text",
+      "default": "HIER ANMELDEN"
+    },
+    {
+      "type": "text",
+      "id": "url_btn",
+      "label": "Button link",
+      "default": "/blogs/news"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_card_image",
+      "label": "CTA Image banner"
+    },
+    {
+      "type": "text",
+      "id": "cta_card_title",
+      "label": "CTA Card title",
+      "default": "bleibe auf dem laufenden"
+    },
+    {
+      "type": "text",
+      "id": "cta_card_paragraph",
+      "label": "CTA Card paragraph",
+      "default": "Newsletter-Text und Hinweis auf Whatsapp in einem sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Badge Block",
+      "type": "badge_block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge_txt",
+          "label": "Badge Text",
+          "default": "Für jeden Euro Bestellwert erhältst du Bonuspunkte auf dein Kundenkonto"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_img",
+          "label": "Badge image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Card Badges Section"
+    }
+  ]
+}
+{% endschema %}

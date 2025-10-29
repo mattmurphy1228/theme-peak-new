@@ -1,0 +1,97 @@
+{{ "collection-banner-section.css" | asset_url | stylesheet_tag }}
+<div class="collection_banner_section">
+    <div class="wrapper">
+      <div class="overlay_gradient"></div>
+      <div class="overlay_full_color"></div>
+      <div class="textual_content">
+          <{{  section.settings.title_header_type}} class="title_section">{{ section.settings.title_id }}</{{  section.settings.title_header_type}}>
+          <div class="text_content">{{ section.settings.desc_id }}
+          </div>
+          <a
+              class="btn_cta"
+              href="{{ section.settings.url_id }}"
+            >
+              mehr erfahren</a
+            >
+      </div>
+  
+          <img class="overlay_img lazyload" alt="Collection background Image" data-src="{{ section.settings.bg_img | image_url }}" width="" height="">
+    </div> 
+   
+</div>
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta{
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+{% schema %}
+  {
+    "name": "Collection Banner",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "image_picker",
+        "label": "Background Image",
+        "id": "bg_img"
+      },
+      {
+        "type": "text",
+        "label": "Title Section",
+        "id": "title_id"
+      },
+      {
+        "type": "select",
+        "id": "title_header_type",
+        "label": "Title Header Type",
+        "default": "h1",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          }
+        ]
+      },
+      {
+        "type": "richtext",
+        "label": "Description Section",
+        "id": "desc_id"
+      },
+      {
+        "type": "url",
+        "label": "Button Url",
+        "id": "url_id"
+      }
+    ],
+    "blocks": [
+      {
+      "type": "buttons",
+      "name": "Button block"
+     }
+    ],
+    "presets": [
+        {
+          "name": "Collection Banner"
+        }
+      ]
+  }
+{% endschema %}

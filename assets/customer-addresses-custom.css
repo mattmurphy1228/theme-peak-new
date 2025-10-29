@@ -1,0 +1,448 @@
+.customer.addresses {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: unset !important;
+  padding: unset !important;
+}
+.customer.addresses .customer-account-banner__wrapper {
+  display: flex;
+}
+.customer.addresses .customer-account__points {
+  display: none;
+}
+.customer.addresses .customer__addresses-wrapper {
+  width: 100%;
+  display: flex;
+  gap: 36px;
+  flex-direction: column;
+}
+.customer.addresses .customer__addresses-wrapper button {
+  margin: 0;
+  padding: 0;
+  min-width: unset;
+  min-height: unset;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list {
+  width: 100%;
+  display: flex;
+  gap: 16px 16px;
+  flex-direction: column;
+  height: fit-content;
+  flex-wrap: wrap;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--Gold-gradient, #EAB74D);
+  background: #FFF;
+  overflow: hidden;
+  margin-top: 0;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header {
+  width: 100%;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  background: var(--Off-white, #F7F6F2);
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header span {
+  color: #000;
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 170%; /* 27.2px */
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header button {
+  margin: 0;
+  padding: 0;
+  min-width: unset;
+  min-height: unset;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .edit-button {
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+  margin-left: auto;
+  margin-right: 14px;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .edit-button svg {
+  width: 24px;
+  height: 24px;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .delete-button {
+  display: flex;
+  width: fit-content;
+  height: fit-content;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .delete-button svg {
+  width: 24px;
+  height: 24px;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__body {
+  padding: 27px 16px 16px 16px;
+  display: flex;
+  color: #000;
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+  text-align: left;
+}
+.customer.addresses .customer__addresses-wrapper .addresses__list .address__row .pop-up {
+  display: none;
+}
+.customer.addresses .customer__addresses-wrapper .add-new-address {
+  width: 100%;
+  display: flex;
+  padding: 15px 38px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  color: var(--Black, #212121);
+  text-align: center;
+  text-decoration: none;
+  /* 1920/H4 */
+  font-family: Kanit;
+  height: 48px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 19.5px */
+  text-transform: uppercase;
+  background: linear-gradient(101deg, #EAB74D 5.49%, #FCF6BA 42.94%, #FEFACF 48.94%, #FBF5B7 55.67%, #D59624 99.83%);
+}
+.customer.addresses .customer__addresses-wrapper .pop-up {
+  display: none;
+}
+.customer.addresses .customer__edit-forms {
+  width: 100%;
+  display: flex;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  flex-direction: column;
+  gap: 24px;
+}
+.customer.addresses .customer__edit-forms h2 {
+  color: var(--Black, #212121);
+  /* 1920/H2 */
+  font-family: Kanit;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 31.2px */
+  text-transform: uppercase;
+  text-align: left;
+}
+.customer.addresses .customer__edit-forms form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 24px;
+}
+.customer.addresses .customer__edit-forms .field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.customer.addresses .customer__edit-forms .field label {
+  position: unset;
+  color: var(--Black, #212121);
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 170%; /* 27.2px */
+}
+.customer.addresses .customer__edit-forms .field .select {
+  width: 100%;
+  height: 54px;
+  padding: 9px var(--font-size-xsmall-text, 12px);
+  border-radius: 5px;
+  border: 1px solid var(--Grey, #B1B1B1);
+  background: var(--White, #FFF);
+  color: var(--Dark-grey, #7B7B7B);
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+  display: flex;
+  align-items: center;
+  min-height: unset;
+  max-width: unset;
+  margin: unset;
+}
+.customer.addresses .customer__edit-forms .field .select select {
+  min-height: unset;
+  max-width: unset;
+  padding: unset;
+  margin: unset;
+}
+.customer.addresses .customer__edit-forms .field input {
+  width: 100%;
+  height: 54px;
+  padding: 9px var(--font-size-xsmall-text, 12px);
+  border-radius: 5px;
+  border: 1px solid var(--Grey, #B1B1B1);
+  background: var(--White, #FFF);
+  color: var(--Dark-grey, #7B7B7B);
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+}
+.customer.addresses .customer__edit-forms .buttons-form {
+  display: flex;
+  justify-content: center;
+}
+
+@media screen and (min-width: 960px) {
+  .customer.addresses {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: unset !important;
+    padding: unset !important;
+  }
+  .customer.addresses .customer-account-banner__wrapper {
+    display: flex;
+  }
+  .customer.addresses .customer-account__points {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding: var(--font-size-xsmall-text, 12px) var(--font-size-xsmall-text, 12px) var(--font-size-xsmall-text, 12px) 0px;
+    padding-top: 86px;
+    padding-left: 20px;
+  }
+  .customer.addresses .customer-account__points .points__logo {
+    width: 24px;
+    height: 22.072px;
+  }
+  .customer.addresses .customer-account__points .points__pre-text {
+    color: var(--Black, #212121);
+    margin-left: 10px;
+    /* 1920/H4 */
+    font-family: Kanit;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 19.5px */
+    text-transform: uppercase;
+  }
+  .customer.addresses .customer-account__points .points__value {
+    margin-left: 8px;
+    color: #CBA95F;
+    /* 1920/H4 */
+    font-family: Kanit;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%;
+    text-transform: uppercase;
+  }
+  .customer.addresses .customer__addresses-wrapper {
+    width: 100%;
+    display: flex;
+    gap: 36px;
+  }
+  .customer.addresses .customer__addresses-wrapper button {
+    margin: 0;
+    padding: 0;
+    min-width: unset;
+    min-height: unset;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list {
+    width: 100%;
+    display: flex;
+    gap: 16px 16px;
+    flex-direction: row;
+    height: fit-content;
+    flex-wrap: wrap;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row {
+    width: 320px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    border: 1px solid var(--Gold-gradient, #EAB74D);
+    background: #FFF;
+    overflow: hidden;
+    margin-top: 0;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header {
+    width: 100%;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    background: var(--Off-white, #F7F6F2);
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header span {
+    color: #000;
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header button {
+    margin: 0;
+    padding: 0;
+    min-width: unset;
+    min-height: unset;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .edit-button {
+    display: flex;
+    width: fit-content;
+    height: fit-content;
+    margin-left: auto;
+    margin-right: 14px;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .edit-button svg {
+    width: 24px;
+    height: 24px;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .delete-button {
+    display: flex;
+    width: fit-content;
+    height: fit-content;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__header .delete-button svg {
+    width: 24px;
+    height: 24px;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .address__body {
+    padding: 27px 16px 16px 16px;
+    display: flex;
+    color: #000;
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+    text-align: left;
+  }
+  .customer.addresses .customer__addresses-wrapper .addresses__list .address__row .pop-up {
+    display: none;
+  }
+  .customer.addresses .customer__addresses-wrapper .add-new-address {
+    display: flex;
+    padding: 15px 38px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    color: var(--Black, #212121);
+    text-align: center;
+    text-decoration: none;
+    /* 1920/H4 */
+    height: 50px;
+    font-family: Kanit;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 19.5px */
+    text-transform: uppercase;
+    background: linear-gradient(101deg, #EAB74D 5.49%, #FCF6BA 42.94%, #FEFACF 48.94%, #FBF5B7 55.67%, #D59624 99.83%);
+  }
+  .customer.addresses .customer__addresses-wrapper .pop-up {
+    display: none;
+  }
+  .customer.addresses .customer__edit-forms {
+    width: 40%;
+    display: flex;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .customer.addresses .customer__edit-forms h2 {
+    color: var(--Black, #212121);
+    /* 1920/H2 */
+    font-family: Kanit;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 31.2px */
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .customer.addresses .customer__edit-forms form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .customer.addresses .customer__edit-forms .field {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .customer.addresses .customer__edit-forms .field label {
+    position: unset;
+    color: var(--Black, #212121);
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer.addresses .customer__edit-forms .field .select {
+    width: 100%;
+    height: 54px;
+    padding: 9px var(--font-size-xsmall-text, 12px);
+    border-radius: 5px;
+    border: 1px solid var(--Grey, #B1B1B1);
+    background: var(--White, #FFF);
+    color: var(--Dark-grey, #7B7B7B);
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+    display: flex;
+    align-items: center;
+    min-height: unset;
+    max-width: unset;
+    margin: unset;
+  }
+  .customer.addresses .customer__edit-forms .field .select select {
+    min-height: unset;
+    max-width: unset;
+    padding: unset;
+    margin: unset;
+  }
+  .customer.addresses .customer__edit-forms .field input {
+    width: 100%;
+    height: 54px;
+    padding: 9px var(--font-size-xsmall-text, 12px);
+    border-radius: 5px;
+    border: 1px solid var(--Grey, #B1B1B1);
+    background: var(--White, #FFF);
+    color: var(--Dark-grey, #7B7B7B);
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer.addresses .customer__edit-forms .buttons-form {
+    display: flex;
+    justify-content: center;
+  }
+}

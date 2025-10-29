@@ -1,0 +1,18 @@
+{{ "main-login-section.css" | asset_url | stylesheet_tag }}
+<div class="main_login_container">
+    <h1 class="login_title">Login</h1>
+{% form 'customer_login', return_to: routes.root_url%}
+    {{ form.errors | default_errors }} 
+    <div class="email input_container">
+      <input type="email" name="customer[email]" placeholder="E-mail">
+    </div>
+  
+    <div class="password input_container">
+      <input type="password" name="customer[password]" placeholder="Passwort">
+    </div>      
+  
+    <div class="submit">
+      <input type="submit" value="Anmelden">
+    </div>
+{% endform %}
+</div>

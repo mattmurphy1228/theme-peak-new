@@ -1,0 +1,65 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "annoncement_item_TLpjDf": {
+          "type": "annoncement_item",
+          "settings": {
+            "title_annoncement": "Kostenloser Versand ab 50€"
+          }
+        },
+        "annoncement_item_QDN6ac": {
+          "type": "annoncement_item",
+          "settings": {
+            "title_annoncement": "Zahlung auf Rechnung"
+          }
+        },
+        "annoncement_review_HWUawV": {
+          "type": "annoncement_review",
+          "settings": {
+            "review_txt": "4,83 Basierend auf 14189 Bewertungen",
+            "number_stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "annoncement_item_TLpjDf",
+        "annoncement_item_QDN6ac",
+        "annoncement_review_HWUawV"
+      ],
+      "settings": {
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "menu_item_image_VxF7y7": {
+          "type": "menu_item_image",
+          "settings": {
+            "menu_item_title": "Produkte",
+            "products_section_collection": "peak-active",
+            "products_collection_title": "Foo",
+            "card_1_title": "",
+            "card_1_collection": "",
+            "card_2_title": "",
+            "card_2_collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu_item_image_VxF7y7"
+      ],
+      "settings": {
+        "header_type": "fixed",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

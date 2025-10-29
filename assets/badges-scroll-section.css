@@ -1,0 +1,132 @@
+.badges_scroll_section_container {
+  width: 100vw;
+  height: 200px;
+  background: var(--color-background_gradient_2);
+  display: flex;
+  justify-content: center;
+  gap: 85px;
+  align-items: center;
+}
+.badges_scroll_section_container .badge_item {
+  width: 239px;
+  height: 162px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 26.5px;
+  padding-bottom: 26.5px;
+  padding-left: 14.5px;
+  padding-right: 14.5px;
+}
+.badges_scroll_section_container .badge_item .badge_img {
+  width: 43px;
+  height: 27px;
+}
+.badges_scroll_section_container .badge_item .badge_title {
+  color: var(--color-text_color_primary);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+.badges_scroll_section_container .badge_item .badge_desc {
+  color: var(--color-text_color_primary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+  text-align: center;
+}
+
+@media screen and (max-width: 1445px) {
+  .badges_scroll_section_container {
+    width: 100vw;
+    height: 14.2857142857vw;
+    background: var(--color-background_gradient_2);
+    display: flex;
+    justify-content: center;
+    gap: 6.0714285714vw;
+    align-items: center;
+  }
+  .badges_scroll_section_container .badge_item {
+    width: 17.0714285714vw;
+    height: 11.5714285714vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.8928571429vw;
+    padding-bottom: 1.8928571429vw;
+    padding-left: 1.0357142857vw;
+    padding-right: 1.0357142857vw;
+  }
+  .badges_scroll_section_container .badge_item .badge_img {
+    width: 3.0714285714vw;
+    height: 1.9285714286vw;
+  }
+  .badges_scroll_section_container .badge_item .badge_title {
+    color: var(--color-text_color_primary);
+    font-size: 1.0714285714vw;
+    font-weight: 700;
+    line-height: 1.5714285714vw;
+    text-align: center;
+  }
+  .badges_scroll_section_container .badge_item .badge_desc {
+    color: var(--color-text_color_primary);
+    font-size: 0.8571428571vw;
+    font-weight: 400;
+    line-height: 1.2142857143vw;
+    text-align: center;
+  }
+}
+@media screen and (max-width: 550px) {
+  .badges_scroll_section_container {
+    width: 100vw;
+    height: 45vw;
+    background: var(--color-background_gradient_2);
+    display: flex;
+    justify-content: start;
+    gap: 3.125vw;
+    align-items: center;
+    overflow-x: scroll;
+    /* Hide scrollbar for IE, Edge and Firefox */
+  }
+  .badges_scroll_section_container::-webkit-scrollbar {
+    display: none;
+  }
+  .badges_scroll_section_container {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .badges_scroll_section_container .badge_item {
+    flex-shrink: 0;
+    width: 50vw;
+    height: 33.75vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.71875vw;
+    padding-bottom: 1.71875vw;
+    padding-left: 2.8125vw;
+    padding-right: 2.8125vw;
+  }
+  .badges_scroll_section_container .badge_item .badge_img {
+    width: 13.4375vw;
+    height: 8.4375vw;
+  }
+  .badges_scroll_section_container .badge_item .badge_title {
+    color: var(--color-text_color_primary);
+    font-size: 3.75vw;
+    font-weight: 700;
+    line-height: 5.3125vw;
+    text-align: center;
+  }
+  .badges_scroll_section_container .badge_item .badge_desc {
+    color: var(--color-text_color_primary);
+    font-size: 3.75vw;
+    font-weight: 400;
+    line-height: 4.375vw;
+    text-align: center;
+  }
+}

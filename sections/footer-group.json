@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "newsletter_whatsapp_1": {
+      "type": "newsletter-whatsapp",
+      "blocks": {
+        "heading_HEHM7f": {
+          "type": "heading",
+          "settings": {
+            "heading": "Jetzt für den Newsletter anmelden und <span style=\"color: #ED0607;\">5% Gutschein</span> erhalten",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph_NqTxLX": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Lorem ipsum dolor sit aret, consectetur adipiscing eiit sed do ciusmod tempor incididunt ut labore et dolore magna alique. Quis ipsum sus-pendisse ultrices gravida.</p>"
+          }
+        },
+        "email_form_3gRKdC": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_HEHM7f",
+        "paragraph_NqTxLX",
+        "email_form_3gRKdC"
+      ],
+      "name": "t:sections.newsletter.presets.name",
+      "settings": {
+        "color_scheme": "",
+        "full_width": true,
+        "banner_image": "shopify://shop_images/newsletter_whatsapp.jpg",
+        "privacy_policy_note": "<p>Ich habe die <a href=\"https://www.peak.ag/\" target=\"_blank\" title=\"Datenschutzbestimmungen\">Datenschutzbestimmungen</a> zur Kenntnis genommen.</p>",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "footer": {
+      "type": "footer-custom",
+      "blocks": {
+        "services_block_LV4AFF": {
+          "type": "services-block",
+          "settings": {
+            "title": "Service-Hotline",
+            "phone": "0800 - 425 215 0",
+            "phone_url": "shopify://pages/uber-uns",
+            "working_time": "Montag bis Freitag 8 - 15 Uhr (kostenfrei aus dem deutschen Festnetz)",
+            "cta_text": "KONTAKTFORMULAR",
+            "cta_url": "shopify://pages/contact"
+          }
+        },
+        "menu_block_xVgpXC": {
+          "type": "menu-block",
+          "settings": {
+            "nav_menu": "peak"
+          }
+        },
+        "menu_block_rpRXgF": {
+          "type": "menu-block",
+          "settings": {
+            "nav_menu": "service"
+          }
+        },
+        "social_media_block_nhpE7A": {
+          "type": "social_media_block",
+          "settings": {
+            "image": "shopify://shop_images/FB.svg",
+            "url": "https://facebook.com"
+          }
+        },
+        "social_media_block_Bz6qTY": {
+          "type": "social_media_block",
+          "settings": {
+            "image": "shopify://shop_images/youtube.svg",
+            "url": "https://youtube.com"
+          }
+        }
+      },
+      "block_order": [
+        "services_block_LV4AFF",
+        "menu_block_xVgpXC",
+        "menu_block_rpRXgF",
+        "social_media_block_nhpE7A",
+        "social_media_block_Bz6qTY"
+      ],
+      "settings": {
+        "footer_badge": "shopify://shop_images/trust-badge.png",
+        "footer_bottom_text": "Peak Performance Products übernimmt keinerlei Haftung für eine unsachgemäße Anwendung von der im Bodybuilding- & Fitness Store angebotenen Sportnahrung, Fitness und Bodybuilding Produkte. Irrtümer vorbehalten. Copyright © 2024 Peak Performance Products S.A.",
+        "footer_bottom_navigation": "footer",
+        "social_media_title": "Social media",
+        "languages_title": "Sprache",
+        "de_logo": "shopify://shop_images/image_7.png",
+        "en_logo": "shopify://shop_images/Ellipse_6.png"
+      }
+    }
+  },
+  "order": [
+    "newsletter_whatsapp_1",
+    "footer"
+  ]
+}

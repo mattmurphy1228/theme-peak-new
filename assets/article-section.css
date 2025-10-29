@@ -1,0 +1,282 @@
+.article_section {
+  width: 1400px;
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  margin-right: auto;
+}
+.article_section .description_image_text {
+  width: 1400px;
+  height: 432px;
+  display: flex;
+  margin-top: 40px;
+  justify-content: space-between;
+}
+.article_section .description_image_text .textual_content {
+  height: 100%;
+  width: 49.5%;
+  background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  padding: 55px 38px 38px 65px;
+}
+.article_section .description_image_text .textual_content .header {
+  color: var(--color-text_color_primary);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 41px;
+  text-transform: uppercase;
+}
+.article_section .description_image_text .textual_content .subtitle {
+  color: var(--color-text_color_secondary);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 41px;
+  text-transform: uppercase;
+}
+.article_section .description_image_text .textual_content .desc {
+  margin-top: 21px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text_color_primary);
+  line-height: 22px;
+}
+.article_section .description_image_text .img {
+  width: 49%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+}
+.article_section .description_image_text .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.article_section .article {
+  width: 100%;
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text_color_primary);
+}
+.article_section .article p, .article_section .article h1, .article_section .article h2, .article_section .article div, .article_section .article img {
+  width: 100%;
+}
+.article_section .article h2 span, .article_section .article h2 b {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 41px;
+}
+.article_section .article p span, .article_section .article p b, .article_section .article p span a {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+}
+.article_section .article ul li span, .article_section .article ul li b, .article_section .article ol li span, .article_section .article ol li b {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+}
+.article_section .article h3 b, .article_section .article h3 span {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+}
+.article_section .article h1 b, .article_section .article h1 span {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 41px;
+}
+
+@media screen and (max-width: 1445px) {
+  .article_section {
+    width: 100vw;
+    padding: 0 4.2857142857vw;
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .article_section .description_image_text {
+    width: 100%;
+    height: 30.8571428571vw;
+    display: flex;
+    margin-top: 2.8571428571vw;
+    justify-content: space-between;
+  }
+  .article_section .description_image_text .textual_content {
+    height: 100%;
+    width: 49.5%;
+    background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+    border: 0.1428571429vw solid transparent;
+    border-radius: 0.7142857143vw;
+    display: flex;
+    flex-direction: column;
+    padding: 3.9285714286vw 2.7142857143vw 2.7142857143vw 4.6428571429vw;
+  }
+  .article_section .description_image_text .textual_content .header {
+    color: var(--color-text_color_primary);
+    font-size: 2.2857142857vw;
+    font-weight: 600;
+    line-height: 2.9285714286vw;
+    text-transform: uppercase;
+  }
+  .article_section .description_image_text .textual_content .subtitle {
+    color: var(--color-text_color_secondary);
+    font-size: 2.2857142857vw;
+    font-weight: 600;
+    line-height: 2.9285714286vw;
+    text-transform: uppercase;
+  }
+  .article_section .description_image_text .textual_content .desc {
+    margin-top: 1.5vw;
+    font-size: 1.1428571429vw;
+    font-weight: 400;
+    color: var(--color-text_color_primary);
+    line-height: 1.5714285714vw;
+  }
+  .article_section .description_image_text .img {
+    width: 49%;
+    height: 100%;
+    border-radius: 0.7142857143vw;
+    overflow: hidden;
+    display: flex;
+  }
+  .article_section .description_image_text .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .article_section .article {
+    width: 100%;
+    margin-top: 5.7142857143vw;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text_color_primary);
+  }
+  .article_section .article p, .article_section .article h1, .article_section .article h2, .article_section .article div, .article_section .article img {
+    width: 100%;
+  }
+  .article_section .article h2 span, .article_section .article h2 b {
+    font-size: 2.2857142857vw;
+    font-weight: 600;
+    line-height: 2.9285714286vw;
+  }
+  .article_section .article p span, .article_section .article p b, .article_section .article p span a {
+    font-size: 1.1428571429vw;
+    font-weight: 400;
+    line-height: 1.7857142857vw;
+  }
+  .article_section .article ul li span, .article_section .article ul li b, .article_section .article ol li span, .article_section .article ol li b {
+    font-size: 1.1428571429vw;
+    font-weight: 400;
+    line-height: 1.7857142857vw;
+  }
+  .article_section .article h3 b, .article_section .article h3 span {
+    font-size: 1.1428571429vw;
+    font-weight: 400;
+    line-height: 1.7857142857vw;
+  }
+  .article_section .article h1 b, .article_section .article h1 span {
+    font-size: 2.2857142857vw;
+    font-weight: 600;
+    line-height: 2.9285714286vw;
+  }
+}
+@media screen and (max-width: 550px) {
+  .article_section {
+    width: 85vw;
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+  }
+  .article_section .description_image_text {
+    width: 85vw;
+    height: fit-content;
+    display: flex;
+    margin-top: 10.9375vw;
+    justify-content: space-between;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .article_section .description_image_text .textual_content {
+    height: 138.4375vw;
+    width: 100%;
+    background: linear-gradient(var(--color-background_color_secondary) 0 0) padding-box, var(--color-background_gradient_1) border-box;
+    border: 0.3125vw solid transparent;
+    border-radius: 1.5625vw;
+    display: flex;
+    flex-direction: column;
+    padding: 17.1875vw 6.5625vw 14.0625vw 6.5625vw;
+    margin-top: 43.75vw;
+  }
+  .article_section .description_image_text .textual_content .header {
+    font-size: 4.6875vw;
+    line-height: 6.875vw;
+  }
+  .article_section .description_image_text .textual_content .subtitle {
+    font-size: 4.6875vw;
+    line-height: 6.875vw;
+  }
+  .article_section .description_image_text .textual_content .desc {
+    margin-top: 5vw;
+    font-size: 3.75vw;
+    line-height: 5.625vw;
+  }
+  .article_section .description_image_text .img {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72.8125vw;
+    height: 55vw;
+    border-radius: 3.125vw;
+    overflow: hidden;
+    display: flex;
+  }
+  .article_section .description_image_text .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .article_section .article {
+    width: 100%;
+    margin-top: 14.375vw;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text_color_primary);
+  }
+  .article_section .article p, .article_section .article h1, .article_section .article h2, .article_section .article div, .article_section .article img {
+    width: 100%;
+  }
+  .article_section .article h2 span, .article_section .article h2 b {
+    font-size: 4.6875vw;
+    font-weight: 600;
+    line-height: 6.875vw;
+  }
+  .article_section .article p span, .article_section .article p b, .article_section .article p span a {
+    font-size: 3.75vw;
+    font-weight: 400;
+    line-height: 5.625vw;
+  }
+  .article_section .article ul li span, .article_section .article ul li b, .article_section .article ol li span, .article_section .article ol li b {
+    font-size: 4.0625vw;
+    font-weight: 400;
+    line-height: 5.625vw;
+  }
+  .article_section .article h3 b, .article_section .article h3 span {
+    font-size: 4.6875vw;
+    font-weight: 400;
+    line-height: 6.875vw;
+  }
+  .article_section .article h1 b, .article_section .article h1 span {
+    font-size: 4.6875vw;
+    font-weight: 600;
+    line-height: 6.875vw;
+  }
+}

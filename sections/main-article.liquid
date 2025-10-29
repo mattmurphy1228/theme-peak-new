@@ -1,0 +1,25 @@
+{{ 'main-article.css' | asset_url | stylesheet_tag }}
+
+<section class="main-article page-width">
+  <span class="blog-title">{{ blog.title }}</span>
+  <h1 class="article-title">{{ article.title }}</h1>
+
+  <div class="article-meta">
+    <div class="artcile-meta__reading-time">
+      <svg width="31" height="31" viewBox="0 0 31 31" fill="none" xmlns="http://www.w3.org/2000/svg" class="artcile-meta__icon">
+        <path d="M15.5007 28.4166C22.6341 28.4166 28.4173 22.6334 28.4173 15.5C28.4173 8.36653 22.6341 2.58331 15.5007 2.58331C8.36721 2.58331 2.58398 8.36653 2.58398 15.5C2.58398 22.6334 8.36721 28.4166 15.5007 28.4166Z" stroke="#212121" stroke-width="2.285" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15.502 7.75V15.5L20.6686 18.0833" stroke="#212121" stroke-width="2.285" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+
+      <span><span class="js-minutes"></span> Minuten</span>
+    </div>
+
+    <span class="artcile-meta__date">{{ article.updated_at | date: '%B %d . %Y' }}</span>
+  </div>
+
+  <div class="article-content js-content">
+    {{ article.content }}
+  </div>
+</section>
+
+<script defer src="{{ 'main-article.js' | asset_url  }}"></script>

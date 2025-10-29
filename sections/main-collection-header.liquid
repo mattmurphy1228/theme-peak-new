@@ -1,0 +1,194 @@
+{{ 'main-collection-header.css' | asset_url | stylesheet_tag }}
+<main-collection-header>
+  {% assign include_current_collection = false %}
+  {% for c in section.settings.navigation_collections %}
+    {% if c.id == collection.id %}
+      {% assign include_current_collection = true %}
+    {% endif %}
+  {% endfor %}
+  <script type="application/json" id="p-json">
+    [
+      {% for p in collection.products %}
+        {
+          "data": {{ p |  json }}
+        }{% if forloop.last %}{% else %},{% endif %}
+      {% endfor %}
+    ]
+  </script>
+  <div class="main-collection-header__container scroll-trigger animate--slide-in">
+    {% if section.settings.banner_image_desktop and section.settings.banner_image_mobile %}
+    <div class="main-collection-header__banner">
+      {{
+        section.settings.banner_image_desktop
+        | image_url: width: 2040
+        | image_tag: loading: 'lazy', class: 'banner__img--desktop'
+      }}
+      {{
+        section.settings.banner_image_mobile
+        | image_url: width: 960
+        | image_tag: loading: 'lazy', class: 'banner__img--mobile'
+      }}
+      </div>
+    {% endif %}
+    <div class="main-collection-header__wrapper page-width">
+      <div class="main-collection-header__navigation-collections">
+        {% for col in section.settings.navigation_collections %}
+          <div class="main-collection-header__rendered-content {% if include_current_collection == false and forloop.index == 1 %} main-collection-header__rendered-content--active {% elsif include_current_collection and col.id == collection.id %} main-collection-header__rendered-content--active{% endif %}">
+            <div class="main-collection-header__rendered-ellipse-filter">‎</div>
+            <h1 class="main-collection-header__rendered-content-title">{{ col.title }}</h1>
+            <div class="main-collection-header__rendered-content-description">
+              {{ col.description }}
+            </div>
+            <a class="main-collection-header__rendered-content-link" href="{{col.url }}">
+              {{- 'general.see_details' | t -}}
+            </a>
+            {% assign class = 'main-collection-header__rendered-content-image' %}
+            {% if section.settings.render_logos_1 != 'render' %}
+              {% assign class = class | append: ' main-collection-header__rendered-content-image--hide' %}
+            {% endif %}
+            {{ col.featured_image | image_url: width: 381 | image_tag: loading: 'lazy', class: class }}
+          </div>
+        {% endfor %}
+        <div class="main-collection-header__cards-collections swiper js-myswiper">
+          <div class="main-collection-header__cards-container swiper-wrapper">
+            {% for col in section.settings.navigation_collections %}
+              <div data-handle="{{ col.handle }}" class="swiper-slide main-collection-header__card  {% if section.settings.show_cards_titles == 'show' %} main-collection-header__card-title--show {% endif %} {% if include_current_collection == false and forloop.index == 1 %} main-collection-header__card--active{% elsif include_current_collection == true and col.id == collection.id%} main-collection-header__card--active{% endif %}">
+                {{    
+                  col.featured_image
+                  | image_url: width: 381
+                  | image_tag: loading: 'lazy', class: 'main-collection-header__card-image'
+                }} 
+                <div class="main-collection-header__card-overlay-title">
+                  <span class="card-title">{{ col.title }}</span>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="main-collection-header__swiper-pagination swiper-pagination"></div>
+        </div>
+      </div>
+      <div class="filter__container">
+        {% if collection.metafields.custom.filter_tags_list.value.size > 0 %}
+          <h5 class="filter__title">{{ 'sections.collection_template.filter_selection' | t -}}</h5>
+          <div class="filter__list-filters">
+            <facet-filters-form>
+              <form
+                id="FacetFiltersForm"
+                class=""
+              >
+                {% assign has_selected_tag = false %}
+                {% assign selected_tag = request.path | split: '/' | last | url_decode | replace: '-', ' ' %}
+                {% for tag in collection.metafields.custom.filter_tags_list.value %}
+                  {% if tag ==  selected_tag %}
+                    {% assign has_selected_tag = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+                  <fieldset>
+                    {% assign input_id_0 = 'Filter-' | append: 'tag' | escape | append: '-' | append: '0' %}
+                    <input
+                      type="radio"
+                      value="all"
+                      class="tag-filter"
+                      form="FacetFiltersForm"
+                      name="tag-filter"
+                      id="{{ input_id_0 }}"
+                      {%  if has_selected_tag == false %} checked{% endif %}
+                    >
+                    <label for="{{ input_id_0 }}" class="filter__list-filters-item {%  if has_selected_tag == false %} checked{% endif %}" >
+
+                      {{ 'sections.collection_template.all_products' | t }}
+                  </label>
+               
+                  </fieldset>
+                  {% for tag in collection.metafields.custom.filter_tags_list.value %}
+                    {% assign input_id = 'Filter-' | append: 'tag' | escape | append: '-' | append: forloop.index %}
+                    <fieldset>
+                      <input
+                        type="radio"
+                        value="{{ tag }}"
+                        class="tag-filter"
+                        id="{{ input_id }}"
+                        form="FacetFiltersForm"
+                        name="tag-filter"
+                        {% if selected_tag == tag %}checked{% endif %}
+                      >
+                      <label for="{{ input_id }}" class="filter__list-filters-item"> 
+                          {{ tag }}
+                      </label>
+                
+                  </fieldset>
+                  {% endfor %}
+              </form>
+            </facet-filters-form>
+            
+          </div>
+        {%endif %}
+      </div>
+    </div>
+  </div>
+</main-collection-header>
+<script src="{{ 'main-collection-header.js' | asset_url }}" async></script>
+{% comment %} <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script> {% endcomment %}
+
+{% schema %}
+{
+  "name": "Main collection header",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "navigation_collections",
+      "label": "Navigation collections",
+      "limit": 6
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_desktop",
+      "label": "Banner image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_mobile",
+      "label": "Banner image mobile"
+    },
+    {
+      "type": "select",
+      "id": "render_logos",
+      "options": [
+        {
+          "value": "render",
+          "label": "Render"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ],
+      "default": "render",
+      "label": "Render logos"
+    },
+    {
+      "type": "select",
+      "id": "show_cards_titles",
+      "options": [
+        {
+          "value": "show",
+          "label": "Show" 
+        },  
+        {
+          "value": "hide", 
+          "label": "Hide"
+        }         
+      ],
+      "default": "hide",
+      "label": "Show cards overlay"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main collection header"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,121 @@
+{{ 'featured-collection.css' | asset_url | stylesheet_tag }}
+<collection-products-component> 
+  <div class="featured-collection__container   scroll-trigger animate--slide-in">
+    <div class="featured-collection__wrapper page-width">
+      <div class="featured-collection__info">
+        <{{ section.settings.title_header_type }} class="featured-collection__title">
+          {{- section.settings.section_title -}}
+        </{{ section.settings.title_header_type }}>
+        <a class="featured-collection__cta" href="{{ section.settings.id_collection.url }}">
+          {{- section.settings.cta_text -}}
+        </a>
+      </div>
+      <div class="featured-collection__slider swiper my-swiper">
+        <div class="featured-collection__slider-wrapper swiper-wrapper">   
+          {% for product in section.settings.id_collection.products %}
+            {% comment %} {% if section.settings.max_products >= forloop.index %} {% endcomment %}
+              {% render 'product-card-snippet', product: product ,class: 'swiper-slide' %}
+            {% comment %} {% endif %} {% endcomment %}
+          {% endfor %}
+        </div>   
+      </div> 
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>   
+    </div>
+    <div class="featured-collection__swiper-pagination swiper-pagination"></div>  
+
+  </div>
+</collection-products-component>
+
+
+<script src="{{ 'featured-collection.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Collection Scroll Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "default": "SALE",
+      "label": "bestseller"
+    },
+    {
+      "type": "text",
+      "label": "Cta text",
+      "default": "mehr anzeigen",
+      "id": "cta_text"
+    },
+    {
+      "type": "select",
+      "id": "title_header_type",
+      "label": "Title Header Type",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "label": "Collection",
+      "id": "id_collection"
+    },
+    {
+      "type": "range",
+      "min": 4, 
+      "max": 150,
+      "step": 2,
+      "id": "max_products",
+      "default": 150,
+      "label": "Select Number of Products to show"
+    },
+    {
+      "type": "range",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "id": "product_view_desktop",
+      "default": 5,
+      "label": "Select products to show Desktop"
+    },
+    {
+      "type": "range",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "id": "product_view_mobile",
+      "default": 2,
+      "label": "Select products to show Mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Scroll Section"
+    }
+  ]
+}
+{% endschema %}

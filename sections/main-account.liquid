@@ -1,0 +1,191 @@
+{% comment %} {{ 'customer.css' | asset_url | stylesheet_tag }} {% endcomment %}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+{%- endstyle -%}
+{{ 'customer-account-custom.css' | asset_url | stylesheet_tag }}
+
+<div class="customer-account__wrapper scroll-trigger animate--slide-in customer">
+  {% render 'customer-account-banner'%}
+  <div class="customer-account__content">
+    <div class="customer-account__inner page-width scroll-trigger animate--slide-in">
+      <div class="customer-account__points">
+        <svg class="points__logo" xmlns="http://www.w3.org/2000/svg" width="24" height="23" viewBox="0 0 24 23" fill="none">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M2.11111 18.1355L5.97778 10.9422L11.9111 0C14.3778 5.17822 12.8444 9.39577 11.5778 12.887C11.4222 13.2853 11.2889 13.6836 11.1556 14.0585C8.77778 14.1288 6.55556 14.8083 4.46667 16.1907C3.66667 16.7296 2.88889 17.3623 2.11111 18.1355ZM19.3556 22.0718H0L0.0666667 21.9547C1.6 19.7288 3.22222 18.0886 4.93333 16.9639C6.95556 15.6284 9.08889 14.9957 11.3778 14.9723C11.5778 15.2066 11.7778 15.4644 12 15.7221C13.6667 17.7606 16 20.6191 19.3556 22.0718ZM13.8444 3.23346L18 10.9422L24 22.0718H23.2444C18.0889 21.8375 14.7778 17.7606 12.6222 15.1363C12.3778 14.8552 12.1556 14.574 11.9556 14.3162C12.0889 13.9413 12.2222 13.5899 12.3556 13.215C13.3778 10.3799 14.5556 7.12298 13.8444 3.23346Z" fill="url(#paint0_linear_5114_9782)"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M2.11111 18.1355L5.97778 10.9422L11.9111 0C14.3778 5.17822 12.8444 9.39577 11.5778 12.887C11.4222 13.2853 11.2889 13.6836 11.1556 14.0585C8.77778 14.1288 6.55556 14.8083 4.46667 16.1907C3.66667 16.7296 2.88889 17.3623 2.11111 18.1355ZM19.3556 22.0718H0L0.0666667 21.9547C1.6 19.7288 3.22222 18.0886 4.93333 16.9639C6.95556 15.6284 9.08889 14.9957 11.3778 14.9723C11.5778 15.2066 11.7778 15.4644 12 15.7221C13.6667 17.7606 16 20.6191 19.3556 22.0718ZM13.8444 3.23346L18 10.9422L24 22.0718H23.2444C18.0889 21.8375 14.7778 17.7606 12.6222 15.1363C12.3778 14.8552 12.1556 14.574 11.9556 14.3162C12.0889 13.9413 12.2222 13.5899 12.3556 13.215C13.3778 10.3799 14.5556 7.12298 13.8444 3.23346Z" fill="url(#paint1_linear_5114_9782)"/>
+          <defs>
+            <linearGradient id="paint0_linear_5114_9782" x1="4.45714" y1="-13.8971" x2="30.3122" y2="-8.52273" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EAB74D"/>
+              <stop offset="0.397016" stop-color="#FCF6BA"/>
+              <stop offset="0.460606" stop-color="#FEFACF"/>
+              <stop offset="0.531904" stop-color="#FBF5B7"/>
+              <stop offset="1" stop-color="#D59624"/>
+            </linearGradient>
+            <linearGradient id="paint1_linear_5114_9782" x1="11.6375" y1="-1.02326e-07" x2="11.6375" y2="22.0718" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#A07530"/>
+              <stop offset="0.203125" stop-color="#CBA95F"/>
+              <stop offset="0.275" stop-color="#E8CE7E"/>
+              <stop offset="0.544064" stop-color="#FFF0D2"/>
+              <stop offset="0.755" stop-color="#EFD17E"/>
+              <stop offset="0.91875" stop-color="#B98F41"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="points__pre-text">{{ 'customer.account.your_points' | t }}</span>
+        <span class="points__value">       
+        {% if customer %}
+        <span class="influenceio-points"></span>
+        {% endif %}
+        <div class="influenceio-widgets-init"
+            data-shop="b7b270-2.myshopify.com"
+            data-platform="shopify"
+            {% if customer %}
+            data-customer-email="{{ customer.email | escape }}"
+            data-customer-id="{{ customer.id | escape }}"
+            data-customer-digest="{{ shop.permanent_domain | append: customer.email | append: customer.id | hmac_sha256: shop.metafields['influenceio'].secret }}"
+            {% endif %}
+        ></div>
+        <script>
+          window.addEventListener('DOMContentLoaded', (event) => {
+            const initData = document.querySelector(".influenceio-widgets-init").dataset;
+            fetch(
+              "https://launcher.api.influence.io/launcher/v1/customer?" +
+                new URLSearchParams({
+                  customer_id: initData.customerId,
+                  customer_email: initData.customerEmail,
+                  shop: initData.shop,
+                  digest: initData.customerDigest,
+                }),
+              {
+                headers: {
+                  "content-type": "application/json",
+                },
+              },
+          )
+          .then((response) => response.json())
+          .then(customer => {
+            const points = customer.pointBalance.toLocaleString();
+            document.querySelectorAll(".influenceio-points").forEach(e => {
+              e.innerHTML = points;
+            });
+          })
+          });
+        </script>
+        </span>
+      </div>    
+
+      <div class="customer-account__orders--desktop">
+        <div class="customer-account__table-row customer-account__table-row-header">
+          <div class="customer-account__table-header-title">{{ 'customer.account.order_number_text' | t }}</div>
+          <div class="customer-account__table-header-title">{{ 'customer.account.date' | t }}</div>
+          <div class="customer-account__table-header-title">{{ 'customer.account.payment_status' | t }}</div>
+          <div class="customer-account__table-header-title">{{ 'customer.account.order_status' | t }}</div>
+          <div class="customer-account__table-header-title">{{ 'customer.account.total' | t }}</div>
+          <div class="customer-account__table-header-title">{{ 'customer.account.action' | t }}</div>
+        </div>
+        {% for order in customer.orders %}
+          <div class="customer-account__table-row customer-account__table-row-value">
+            <div class="customer-account__table-order-number">{{ order.confirmation_number }}</div>
+            <div class="customer-account__table-order-date">{{ order.created_at | date: "%-d. %B %Y" }}</div>
+            <div class="customer-account__table-order-payment-status">
+              <div class="status-dot ">‎</div>
+              <div class="status-text ">{{ order.financial_status_label }}</div>
+            </div>
+            <div class="customer-account__table-order-status">{{ order.fulfillment_status_label }}</div>
+            <div class="customer-account__table-order-total">{{ order.total_net_amount | money_with_currency }}</div>
+            <a class="customer-account__table-order-link" href="{{ order.customer_url }}">{{ 'customer.account.view_details' | t }}</a>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="customer-account__orders--mobile">
+        {%- if customer.orders.size > 0 -%}
+          {% for order in customer.orders %}
+            <div class="customer-account__order">
+              <div class="customer-account__order-row">
+                <div class="customer-account__order-info-title">{{ 'customer.account.order_number_text' | t }}:</div>
+                <div class="customer-account__order-info-value">{{ order.confirmation_number }}</div>
+              </div>
+              <div class="customer-account__order-row">
+                <div class="customer-account__order-info-title">{{ 'customer.account.date' | t }}:</div>
+                <div class="customer-account__order-info-value">{{ order.created_at | date: "%-d. %B %Y" }}</div>
+              </div>
+              <div class="customer-account__order-row">
+                <div class="customer-account__order-info-title">{{ 'customer.account.payment_status' | t }}:</div>
+                  {% if order.financial_status == 'paid' %}
+                    <div class="customer-account__order-info-value">
+                      <div class="status-dot ">‎</div>
+                      <div class="status-text ">{{ order.financial_status_label }}</div>
+                    </div>
+                    {% else %} 
+                    <div class="customer-account__order-info-value fail">
+                      <div class="status-dot ">‎</div>
+                      <div class="status-text ">{{ order.financial_status_label }}</div>
+                    </div>
+                  {% endif %} 
+ 
+              </div>
+              <div class="customer-account__order-row">
+                <div class="customer-account__order-info-title">{{ 'customer.account.payment_status' | t }}:</div>
+                <div class="customer-account__order-info-value">{{ order.fulfillment_status_label }}</div>
+              </div>
+              <div class="customer-account__order-row">
+                <div class="customer-account__order-info-title">{{ 'customer.account.total' | t }}:</div>
+                <div class="customer-account__order-info-value">{{ order.total_net_amount | money_with_currency }}</div>
+              </div>
+              <a class="customer-account__see-order" href="{{ order.customer_url }}">{{ 'customer.account.view_details' | t }}</a>
+            </div>
+            {% if forloop.last == false %}
+              <div class="customer-account__orders-divider">‎</div>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    {% if customer.orders.size == 0 %}
+      <h1 class="empty__orders">{{ 'customer.account.no_orders' | t }}</h1>
+    {% endif %}
+    </div>
+  </div>
+ </div>
+
+{% schema %}
+{
+  "name": "t:sections.main-account.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

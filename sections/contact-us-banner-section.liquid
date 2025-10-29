@@ -1,0 +1,56 @@
+{{ 'contact-us-banner-section.css' | asset_url | stylesheet_tag }}
+<div class="contact-us-banner__container page-width scroll-trigger animate--slide-in">
+  <div class="contact-us-banner__wrappper">
+    {{
+      section.settings.section_img
+      | image_url: width: 300
+      | image_tag: loading: 'lazy', class: 'contact-us-banner__bg-img'
+    }}
+    <div class="contact-us-banner__content">
+      <h2 class="contact-us-banner__title">{{ section.settings.title_section }}</h2>
+      <span class="contact-us-banner__description">{{ section.settings.subtitle_section }}</span>
+    </div>
+    <a class="contact-us-banner__link" href="{{ section.settings.url_section }}">{{ section.settings.button_txt }}</a>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Contact us banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "url",
+      "id": "url_section",
+      "label": "Contact us link"
+    },
+    {
+      "type": "text",
+      "id": "title_section",
+      "default": "du hast noch fragen?",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle_section",
+      "default": "Dann lass dich jetzt gerne von Till oder Jana beraten. Wir stehen dir für alle Informationen zur Seite",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "button_txt",
+      "default": "kontaktiere uns",
+      "label": "Button text"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_img",
+      "label": "Section image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact us Banner"
+    }
+  ]
+}
+{% endschema %}

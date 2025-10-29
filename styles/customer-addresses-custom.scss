@@ -1,0 +1,455 @@
+.customer.addresses{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    max-width: unset !important;
+    padding: unset !important;
+    
+    .customer-account-banner__wrapper{
+        display: flex;
+    }
+    .customer-account__points{
+       display: none;
+    }
+    .customer__addresses-wrapper{
+        width: 100%;
+        display: flex;
+        gap: 36px;
+        flex-direction: column;
+        button{
+            margin: 0;
+            padding: 0;
+            min-width: unset;
+            min-height: unset;
+        }
+        .addresses__list{
+            width: 100%;
+            display: flex;
+            gap: 16px 16px;
+            flex-direction: column;
+            height: fit-content;
+            flex-wrap: wrap;
+            .address__row{
+                width: 100%;
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                border-radius: 10px;
+                border: 1px solid var(--Gold-gradient, #EAB74D);
+                background: #FFF;
+                overflow: hidden;
+                margin-top: 0;
+                .address__header{
+                    width: 100%;
+                    padding: 6px 16px;
+                    display: flex;
+                    align-items: center;
+                    background: var(--Off-white, #F7F6F2);
+                    span{
+                        color: #000;
+                        font-family: Kanit;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 170%; /* 27.2px */
+                    }
+                    button{
+                        margin: 0;
+                        padding: 0;
+                        min-width: unset;
+                        min-height: unset;
+                    }
+                    .edit-button{
+                        display: flex;
+                        width: fit-content;
+                        height: fit-content;
+                        margin-left: auto;
+                        margin-right: 14px;
+                        svg{
+                            width: 24px;
+                            height: 24px;
+                        }
+                    }
+                    .delete-button{
+                        display: flex;
+                        width: fit-content;
+                        height: fit-content;
+                        svg{
+                            width: 24px;
+                            height: 24px;
+                        }
+                    }
+                }
+                .address__body{
+                    padding: 27px 16px 16px 16px;
+                    display: flex;
+                    color: #000;
+                    /* 1920/Paragraph */
+                    font-family: Kanit;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 170%; /* 27.2px */
+                    text-align: left;
+                }
+                .pop-up{
+                    display: none;
+                }
+            }
+        }
+        .add-new-address{
+            width:100%;
+            display: flex;
+            padding: 15px 38px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            color: var(--Black, #212121);
+            text-align: center;
+            text-decoration: none;
+            /* 1920/H4 */
+            font-family: Kanit;
+            height: 48px;
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 130%; /* 19.5px */
+            text-transform: uppercase;
+            background: linear-gradient(101deg, #EAB74D 5.49%, #FCF6BA 42.94%, #FEFACF 48.94%, #FBF5B7 55.67%, #D59624 99.83%);
+        }
+        .pop-up{
+            display: none;
+        }
+    }
+    .customer__edit-forms{
+        width: 100%;
+        display: flex;
+        padding-top: 48px;
+        padding-bottom: 48px;
+        flex-direction: column;
+        gap: 24px;
+            h2{
+                color: var(--Black, #212121);  
+                /* 1920/H2 */
+                font-family: Kanit; 
+                font-size: 18px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 130%; /* 31.2px */
+                text-transform: uppercase;
+                text-align: left;
+            }
+         
+                form{
+                    display: flex;
+                    width: 100%;
+                    flex-direction: column;
+                    gap: 24px;
+                }
+                .field{
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    label{
+                        position: unset;
+                        color: var(--Black, #212121);
+                        font-family: Kanit;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 170%; /* 27.2px */
+                    }
+                    .select{
+                        width: 100%;
+                        height: 54px;
+                        padding: 9px var(--font-size-xsmall-text, 12px);
+                        border-radius: 5px;
+                        border: 1px solid var(--Grey, #B1B1B1);
+                        background: var(--White, #FFF);
+                        color: var(--Dark-grey, #7B7B7B);
+
+                        /* 1920/Paragraph */
+                        font-family: Kanit;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 170%; /* 27.2px */
+                        display: flex;
+                        align-items: center;
+                        min-height: unset;
+                        max-width: unset;
+                        margin: unset;
+                        select{
+                            min-height: unset;
+                            max-width: unset;
+                            padding: unset;
+                            margin: unset;
+                        }
+                    }
+                    input{
+                        width: 100%;
+                        height: 54px;
+                        padding: 9px var(--font-size-xsmall-text, 12px);
+                        border-radius: 5px;
+                        border: 1px solid var(--Grey, #B1B1B1);
+                        background: var(--White, #FFF);
+                        color: var(--Dark-grey, #7B7B7B);
+
+                        /* 1920/Paragraph */
+                        font-family: Kanit;
+                        font-size: 14px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 170%; /* 27.2px */
+                    }
+                }
+                .buttons-form{
+                    display: flex;
+                    justify-content: center;
+                }
+    }
+}
+@media screen and (min-width: 960px) {
+    .customer.addresses{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        max-width: unset !important;
+        padding: unset !important;
+        
+        .customer-account-banner__wrapper{
+            display: flex;
+        }
+        .customer-account__points{
+            display: flex;
+            width: 100%;
+            align-items: center;
+            padding: var(--font-size-xsmall-text, 12px) var(--font-size-xsmall-text, 12px) var(--font-size-xsmall-text, 12px) 0px;
+            padding-top: 86px;
+            padding-left: 20px;
+            .points__logo{
+                width: 24px;
+                height: 22.072px;
+            }
+            .points__pre-text{
+                color: var(--Black, #212121);
+                margin-left: 10px;
+                /* 1920/H4 */
+                font-family: Kanit;
+                font-size: 15px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 130%; /* 19.5px */
+                text-transform: uppercase;
+            }
+            .points__value{
+                margin-left: 8px;
+                color: #CBA95F;
+                /* 1920/H4 */
+                font-family: Kanit;
+                font-size: 15px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 130%;
+                text-transform: uppercase;
+            }
+        }
+        .customer__addresses-wrapper{
+            width: 100%;
+            display: flex;
+            gap: 36px;
+            button{
+                margin: 0;
+                padding: 0;
+                min-width: unset;
+                min-height: unset;
+            }
+            .addresses__list{
+                width: 100%;
+                display: flex;
+                gap: 16px 16px;
+                flex-direction: row;
+                height: fit-content;
+                flex-wrap: wrap;
+                .address__row{
+                    width: 320px;
+                    height: auto;
+                    display: flex;
+                    flex-direction: column;
+                    border-radius: 10px;
+                    border: 1px solid var(--Gold-gradient, #EAB74D);
+                    background: #FFF;
+                    overflow: hidden;
+                    margin-top: 0;
+                    .address__header{
+                        width: 100%;
+                        padding: 6px 16px;
+                        display: flex;
+                        align-items: center;
+                        background: var(--Off-white, #F7F6F2);
+                        span{
+                            color: #000;
+                            font-family: Kanit;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 170%; /* 27.2px */
+                        }
+                        button{
+                            margin: 0;
+                            padding: 0;
+                            min-width: unset;
+                            min-height: unset;
+                        }
+                        .edit-button{
+                            display: flex;
+                            width: fit-content;
+                            height: fit-content;
+                            margin-left: auto;
+                            margin-right: 14px;
+                            svg{
+                                width: 24px;
+                                height: 24px;
+                            }
+                        }
+                        .delete-button{
+                            display: flex;
+                            width: fit-content;
+                            height: fit-content;
+                            svg{
+                                width: 24px;
+                                height: 24px;
+                            }
+                        }
+                    }
+                    .address__body{
+                        padding: 27px 16px 16px 16px;
+                        display: flex;
+                        color: #000;
+                        /* 1920/Paragraph */
+                        font-family: Kanit;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 170%; /* 27.2px */
+                        text-align: left;
+                    }
+                    .pop-up{
+                        display: none;
+                    }
+                }
+            }
+            .add-new-address{
+                display: flex;
+                padding: 15px 38px;
+                justify-content: center;
+                align-items: center;
+                border-radius: 5px;
+                color: var(--Black, #212121);
+                text-align: center;
+                text-decoration: none;
+                /* 1920/H4 */
+                height: 50px;
+                font-family: Kanit;
+                font-size: 15px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 130%; /* 19.5px */
+                text-transform: uppercase;
+                background: linear-gradient(101deg, #EAB74D 5.49%, #FCF6BA 42.94%, #FEFACF 48.94%, #FBF5B7 55.67%, #D59624 99.83%);
+            }
+            .pop-up{
+                display: none;
+            }
+        }
+        .customer__edit-forms{
+            width: 40%;
+            display: flex;
+            padding-top: 48px;
+            padding-bottom: 48px;
+            flex-direction: column;
+            gap: 24px;
+                h2{
+                    color: var(--Black, #212121);  
+                    /* 1920/H2 */
+                    font-family: Kanit; 
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 130%; /* 31.2px */
+                    text-transform: uppercase;
+                    text-align: left;
+                }
+             
+                    form{
+                        display: flex;
+                        width: 100%;
+                        flex-direction: column;
+                        gap: 24px;
+                    }
+                    .field{
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                        label{
+                            position: unset;
+                            color: var(--Black, #212121);
+                            font-family: Kanit;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 170%; /* 27.2px */
+                        }
+                        .select{
+                            width: 100%;
+                            height: 54px;
+                            padding: 9px var(--font-size-xsmall-text, 12px);
+                            border-radius: 5px;
+                            border: 1px solid var(--Grey, #B1B1B1);
+                            background: var(--White, #FFF);
+                            color: var(--Dark-grey, #7B7B7B);
+
+                            /* 1920/Paragraph */
+                            font-family: Kanit;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 170%; /* 27.2px */
+                            display: flex;
+                            align-items: center;
+                            min-height: unset;
+                            max-width: unset;
+                            margin: unset;
+                            select{
+                                min-height: unset;
+                                max-width: unset;
+                                padding: unset;
+                                margin: unset;
+                            }
+                        }
+                        input{
+                            width: 100%;
+                            height: 54px;
+                            padding: 9px var(--font-size-xsmall-text, 12px);
+                            border-radius: 5px;
+                            border: 1px solid var(--Grey, #B1B1B1);
+                            background: var(--White, #FFF);
+                            color: var(--Dark-grey, #7B7B7B);
+
+                            /* 1920/Paragraph */
+                            font-family: Kanit;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 400;
+                            line-height: 170%; /* 27.2px */
+                        }
+                    }
+                    .buttons-form{
+                        display: flex;
+                        justify-content: center;
+                    }
+        }
+    }
+} 

@@ -1,0 +1,126 @@
+{{ 'collections-tabs-navigation-section.css' | asset_url | stylesheet_tag }}
+<collections-tabs-navigation-component>
+  <div class="collections-tabs-navigation__wrapper page-width scroll-trigger animate--slide-in">
+    <div class="collections-tabs-navigation__tabs-container">
+      {% for block in section.blocks %}
+        <div class="collections-tabs-navigation__tab {% if forloop.index == 1 %} collections-tabs-navigation__tab--active{% endif %}">
+          <span class="collections-tabs-navigation__tab-title">{{ block.settings.title_tab }}</span>
+        </div>
+        {% if forloop.last == false %}
+        <div class="collections-tabs-navigation__tabs--seperator">‎</div>
+        {% endif %}
+      {% endfor %}
+       
+     
+    </div>
+    {% for block in section.blocks %}
+      <div class="collections-tabs-navigation__content-container {% if forloop.index == 1 %} collections-tabs-navigation__content-container--active {% endif %}">
+        {% for collection in block.settings.tab_collections %}
+          <div class="collections-tabs-navigation__rendered-content {% if forloop.index == 1 %} collections-tabs-navigation__rendered-content--active{% endif %}">
+            <div class="collections-tabs-navigation__rendered-ellipse-filter">‎</div>
+            <h1 class="collections-tabs-navigation__rendered-content-title">{{ collection.title }}</h1>
+            <div class="collections-tabs-navigation__rendered-content-description">
+              {{ collection.description }}
+            </div>
+            <a class="collections-tabs-navigation__rendered-content-link" href="{{collection.url }}">
+              {{- 'general.see_details' | t -}}
+            </a>
+              {% assign class = 'collections-tabs-navigation__rendered-content-image'  %}
+              {% if block.settings.render_logos != 'render' %} 
+                {% assign class = class | append: " collections-tabs-navigation__rendered-content-image--hide" %}
+              {% endif %}
+              {{
+                collection.featured_image
+                | image_url: width: 381
+                | image_tag: loading: 'lazy', class: class
+              }}
+          </div>
+        {% endfor %}
+  
+        <div class="collections-tabs-navigation__cards-collections swiper js-myswiper">
+          <div class="collections-tabs-navigation__cards-container swiper-wrapper">
+            {% for collection in block.settings.tab_collections %}
+              <div class="swiper-slide collections-tabs-navigation__card {% if block.settings.show_cards_titles == 'show' %} collections-tabs-navigation__card-title--show {% endif %} {% if forloop.index == 1 %} collections-tabs-navigation__card--active{% endif %}">
+                  {{
+                    collection.featured_image
+                    | image_url: width: 381
+                    | image_tag: loading: 'lazy', class: 'collections-tabs-navigation__card-image'
+                  }}
+                  <div class="collections-tabs-navigation__card-overlay-title">
+                    <span class="card-title">{{ collection.title }}</span>
+                  </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="collections-tabs-navigation__swiper-pagination swiper-pagination"></div>
+        </div>
+      </div>
+    {% endfor %}
+  
+  </div>
+</collections-tabs-navigation-component>
+<script src="{{ 'collections-tabs-navigation.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Collections tabs",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "navigation_tab",
+      "name":"Navigation tab block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_tab",
+          "label": "Title tab",
+          "default": "Unsere linien"
+        },
+        {
+          "type": "collection_list",
+          "id": "tab_collections",
+          "label": "Tab collections",
+          "limit": 6
+        },
+        {
+          "type": "select",
+          "id": "render_logos",
+          "options": [
+            {
+              "value": "render",
+              "label": "Render"
+            },
+            {
+              "value": "hide",
+              "label": "Hide"
+            }
+          ],
+          "default": "render",
+          "label": "Render logos"
+        },
+        {
+          "type": "select",
+          "id": "show_cards_titles",
+          "options": [
+            {
+              "value": "show",
+              "label": "Show" 
+            },  
+            {
+              "value": "hide", 
+              "label": "Hide"
+            }         
+          ],
+          "default": "hide",
+          "label": "Show cards overlay"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections tabs"
+    }
+  ]
+}
+{% endschema %}

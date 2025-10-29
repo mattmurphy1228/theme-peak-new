@@ -1,0 +1,20 @@
+{{ "about-us-section.css" | asset_url | stylesheet_tag }}
+<div class="about_us_section">
+    <div class="page_content">{{ page.content }}</div>
+</div> 
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta{
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+{% schema %}
+  {
+    "name": "About us Section",
+    "tag": "section",
+    "presets": [
+      {
+        "name": "About us Section" 
+      }
+    ]
+  }
+{% endschema %}

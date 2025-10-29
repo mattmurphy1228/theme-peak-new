@@ -1,0 +1,155 @@
+.contact-us-banner__container {
+  width: 100%;
+  margin: 0 auto 48px auto;
+  display: flex;
+}
+.contact-us-banner__container .contact-us-banner__wrappper {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 30px;
+  border-radius: 10px;
+  background: var(--Off-white, #F7F6F2);
+  position: relative;
+  gap: 12px;
+  overflow: hidden;
+  width: 100%;
+}
+.contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__content {
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__content .contact-us-banner__title {
+  text-align: center;
+  color: var(--Black, #212121);
+  text-align: center;
+  /* 320/H1 */
+  font-family: Kanit;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 26px */
+  text-transform: uppercase;
+  margin: 0;
+}
+.contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__content .contact-us-banner__description {
+  color: var(--Black, #212121);
+  text-align: center;
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+}
+.contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__link {
+  padding: 15px 38px;
+  border-radius: 5px;
+  background: linear-gradient(101deg, #EAB74D 5.49%, #FCF6BA 42.94%, #FEFACF 48.94%, #FBF5B7 55.67%, #D59624 99.83%);
+  color: var(--Black, #212121);
+  text-align: center;
+  /* 320/H4 */
+  font-family: Kanit;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 15.6px */
+  text-transform: uppercase;
+  z-index: 2;
+  box-shadow: 3px 3px 24px 0px rgba(0, 0, 0, 0.1215686275);
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__bg-img {
+  position: absolute;
+  width: 165px;
+  height: 142px;
+  object-fit: contain;
+  top: 30px;
+  right: -75px;
+  z-index: 1;
+}
+
+@media (min-width: 960px) {
+  .contact-us-banner__container {
+    width: 100%;
+    margin: 0 auto 84px auto;
+    display: flex;
+  }
+  .contact-us-banner__container .contact-us-banner__wrappper {
+    display: flex;
+    flex-direction: row;
+    padding: 49px 65px;
+    border-radius: 10px;
+    background: var(--Off-white, #F7F6F2);
+    position: relative;
+    gap: 0;
+    overflow: hidden;
+    width: 100%;
+    align-items: center;
+  }
+  .contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__content {
+    z-index: 2;
+    display: flex;
+    width: fit-content;
+    flex-direction: column;
+    gap: 0;
+    align-items: start;
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+  .contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__content .contact-us-banner__title {
+    text-align: left;
+    color: var(--Black, #212121);
+    /* 320/H1 */
+    font-family: Kanit;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 31px; /* 26px */
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__content .contact-us-banner__description {
+    color: var(--Black, #212121);
+    text-align: left;
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 27px; /* 23.8px */
+  }
+  .contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__link {
+    padding: 17px 38px;
+    border-radius: 5px;
+    background: linear-gradient(101deg, #EAB74D 5.49%, #FCF6BA 42.94%, #FEFACF 48.94%, #FBF5B7 55.67%, #D59624 99.83%);
+    color: var(--Black, #212121);
+    text-align: center;
+    /* 320/H4 */
+    font-family: Kanit;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 19px; /* 15.6px */
+    text-transform: uppercase;
+    z-index: 2;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .contact-us-banner__container .contact-us-banner__wrappper .contact-us-banner__bg-img {
+    position: unset;
+    width: auto;
+    height: 67px;
+    object-fit: contain;
+    top: unset;
+    right: unset;
+    z-index: 1;
+  }
+}

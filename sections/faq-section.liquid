@@ -1,0 +1,112 @@
+{{ 'faq-section.css' | asset_url | stylesheet_tag: preload: true }}
+<faq-section-component>
+  <div class="faq_container">
+    <div class="row">
+      <{{ section.settings.title_header_type }} class="title">
+        {{- section.settings.title_section -}}
+      </{{ section.settings.title_header_type }}>
+      <a class="cta" href="{{ section.settings.url_section }}">mehr anzeigen</a>
+    </div>
+    <div class="faq_tab_container">
+      {%- for b in section.blocks -%}
+        {%- case b.type -%}
+          {%- when '@app' -%}
+            {% render b %}
+          {%- when 'question_answer_block' -%}
+            <div class="dropdown_tab">
+              <div class="tab_title_container">
+                <div class="bar"></div>
+                <span class="title_txt" style="display:block;">{{ b.settings.question_id }}</span>
+                <div class="btn_dropdown">
+                  <img alt="plus" src="{{ "plus_svg.png" | asset_url }}" class="plus" width="" height=""
+                  ><img alt="minus" src="{{ "minus_svg.png" | asset_url }}" class="minus" width="" height="">
+                </div>
+              </div>
+              <div class="description_text">
+                {{ b.settings.answer_id }}
+              </div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    <a class="cta_mobile" href="{{ section.settings.url_section }}">mehr anzeigen</a>
+  </div>
+</faq-section-component>
+<script src="{{ 'faq-section.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Faq Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_section",
+      "default": "häufig gestellte fragen",
+      "label": "Title"
+    },
+    {
+      "type": "select",
+      "id": "title_header_type",
+      "label": "Title header Type",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "url",
+      "id": "url_section",
+      "label": "Faq Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question_answer_block",
+      "name": "Question/Answer Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question_id",
+          "default": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+          "label": "Question Text"
+        },
+        {
+          "type": "text",
+          "id": "answer_id",
+          "default": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,",
+          "label": "Answer Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Faq Section"
+    }
+  ]
+}
+{% endschema %}

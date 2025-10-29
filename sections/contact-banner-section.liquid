@@ -1,0 +1,91 @@
+{{ "contact-banner-section.css" | asset_url | stylesheet_tag : preload : true }}
+<div class="contact_banner_container">
+    <div class="wrapper">
+    <img alt="contact icon" src="{{ "question_icon.png" | asset_url }}" width="" height="">
+    <div class="main_section_container">
+        <div class="textual_content">
+            <{{  section.settings.title_header_type}}>{{ section.settings.title_section }}</{{  section.settings.title_header_type}}>
+            <span>{{ section.settings.subtitle_section }}</span>
+        </div>
+        <a
+            class="btn_cta"
+            href="{{ section.settings.url_section }}"
+          >
+          {{ section.settings.button_txt }}</a
+          >
+    </div>
+  </div>
+</div> 
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta{
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+{% schema %}
+  {
+    "name": "Contact banner",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "url",
+        "id": "url_section",
+        "label": "Contact us link"
+      },
+      {
+        "type": "text",
+        "id": "title_section",
+        "default": "du hast noch fragen?",
+        "label": "Title"
+      },
+      {
+        "type": "select",
+        "id": "title_header_type",
+        "label": "Title Header Type",
+        "default": "h1",
+        "options": [
+          {
+            "value": "h1",
+            "label": "H1"
+          },
+          {
+            "value": "h2",
+            "label": "H2"
+          },
+          {
+            "value": "h3",
+            "label": "H3"
+          },
+          {
+            "value": "h4",
+            "label": "H4"
+          },
+          {
+            "value": "h5",
+            "label": "H5"
+          },
+          {
+            "value": "h6",
+            "label": "H6"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "subtitle_section",
+        "default": "Dann lass dich jetzt gerne von Till oder Jana beraten. Wir stehen dir für alle Informationen zur Seite",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "button_txt",
+        "default": "kontaktiere uns",
+        "label": "Button text"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Contact Banner"
+      }
+    ]
+  }
+{% endschema %}

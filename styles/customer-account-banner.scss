@@ -1,0 +1,227 @@
+.customer-account-banner__wrapper{
+    width: 100%;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    .customer-account-banner__header{
+        width: 100%;
+        height: 160px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        .customer-account-banner-user{
+            color: var(--White, #FFF);
+            text-align: center;
+
+            /* 320/H1 */
+            font-family: Kanit;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 130%; /* 26px */
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        .customer-account-banner__img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            z-index: 1;
+        }
+    }
+    .customer-account-banner__navigation-tabs-wrapper{
+        width: 100%;
+        display: flex;
+        background: var(--Light-grey, #F8F8F8);
+        .customer-account-banner__navigation-tabs{
+            width: 100%;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            .customer-account-banner__navigation-tabs-title{
+                color: var(--Black, #212121);
+    
+                /* 320/H1 */
+                font-family: Kanit;
+                font-size: 20px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 130%; /* 26px */
+                text-transform: uppercase;
+            }
+            .customer-points{
+                width: 100%;
+                display: flex;
+                gap: 8px;
+                margin-top: 8px;
+                justify-content: center;
+                .pre-text{
+                    color: var(--Black, #212121);
+                    font-family: Kanit;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 170%; /* 23.8px */
+                }
+                .points{
+                    color: var(--Black, #212121);
+                    /* 320/Paragraph */
+                    font-family: Kanit;
+                    font-size: 14px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 170%; /* 23.8px */
+                }
+            }
+            .navigation-tabs{
+                margin-top: 20px;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                align-content: center;
+                gap: 10px var(--font-size-xsmall-text, 12px);
+                flex-wrap: wrap;
+                .seal-portal-link{
+                    display: none;
+                }
+                .navigation-tab{
+                    text-decoration: none;
+                    display: flex;
+                    padding: 8px var(--font-size-copy, 16px);
+                    justify-content: center;
+                    align-items: center;
+                    border-radius: 5px;
+                    border: 1px solid var(--Black, #212121);
+                    background: var(--White, #FFF);
+                    color: var(--Black, #212121);
+                    text-align: center;
+    
+                    /* 320/H4 */
+                    font-family: Kanit;
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 130%; /* 15.6px */
+                    text-transform: uppercase;
+                }
+                .navigation-tab--active{
+                    color: #fff;
+                    background: var(--Black, #212121)
+                }
+            }
+        }
+    }
+   
+}
+@media screen and (min-width: 960px) {
+    .customer-account-banner__wrapper{
+        width: 100%;
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        padding-bottom: 0;
+        align-items: center;
+        .customer-account-banner__header{
+            width: 100%;
+            height: 544px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            .customer-account-banner-user{
+                color: #FFF;
+                text-align: center;
+                font-family: Kanit;
+                font-size: 48px;
+                font-style: normal;
+                font-weight: 600;
+                line-height: 130%; /* 62.4px */
+                text-transform: uppercase;
+                z-index: 2;
+            }
+            .customer-account-banner__img{
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                position: absolute;
+                z-index: 1;
+            }
+        }
+        .customer-account-banner__navigation-tabs-wrapper{
+            width: 100%;
+            display: flex;
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            background-color: unset;
+            .customer-account-banner__navigation-tabs{
+                width: 100%;
+                padding: 50px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                border-radius: 20px;
+                background-color: #fff;
+                .customer-account-banner__navigation-tabs-title{
+                    color: var(--Black, #212121);
+                    text-align: center;
+
+                    /* 1920/H2 */
+                    font-family: Kanit;
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 130%; /* 31.2px */
+                    text-transform: uppercase;
+                }
+                .customer-points{
+                   display: none;
+                }
+                .navigation-tabs{
+                    margin-top: 20px;
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    align-content: center;
+                    gap: 12px var(--font-size-xsmall-text, 12px);
+                    flex-wrap: wrap;
+                    .navigation-tab{
+                        text-decoration: none;
+                        display: flex;
+                        padding: 0 20px;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: 5px;
+                        border: 1px solid var(--Black, #212121);
+                        background: var(--White, #FFF);
+                        color: var(--Black, #212121);
+                        text-align: center;
+        
+                        /* 320/H4 */
+                        font-family: Kanit;
+                        font-size: 15px;
+                        font-style: normal;
+                        font-weight: 400;
+                        line-height: 130%; /* 15.6px */
+                        text-transform: uppercase;
+                        height: 48px;
+
+                    }
+                    .navigation-tab--active{
+                        color: #fff;
+                        background: var(--Black, #212121)
+                    }
+                }
+            }
+        }
+       
+    }
+}

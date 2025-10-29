@@ -1,0 +1,295 @@
+
+{{'customer-order-customer.css' | asset_url | stylesheet_tag }}
+<div class="customer-order-customer__wrapper customer order section-{{ section.id }}-padding">
+  {% render 'customer-account-banner'%}
+  <div class="customer-order__content--desktop">
+    <div class="customer-order__inner page-width scroll-trigger animate--slide-in">
+      <a class="customer-order__back-button" href="{{ routes.account_url }}">
+        <svg class="back-svg" xmlns="http://www.w3.org/2000/svg" width="9" height="18" viewBox="0 0 9 18" fill="none">
+          <path id="Pfad 980" d="M8.42969 17L5.00112 13.0001L1.57254 9L8.42969 1" stroke="#212121" stroke-width="1.5"/>
+        </svg>
+        <span class="back-button__text">{{ 'customer.account.order_number_text' | t }} {{ order.order_number }}</span>
+      </a>
+      <div class="customer-order__container">
+        <div class="customer-order__main-content">
+          <div class="customer-order__order-info">
+            <div class="customer-order__order-info-row">
+              <span class="info-row-title">{{ 'customer.orders.placed_on' | t }}: </span>
+              <span class="info-row-value">{{ order.created_at | date: "%-d. %B %Y um %H:%M" }}</span>
+            </div>  
+            {% if order.cancelled %}
+              <div class="customer-order__order-info-row">
+                <span class="info-row-title">{{ 'customer.orders.cancelled_on' | t }}: {{ order.cancelled_at | date: "%-d. %B %Y um %H:%M" }} {{ order.cancelled_at | date: "%-d. %B %Y um %H:%M" }}</span>
+                <span class="info-row-value"></span>
+              </div>
+              <div class="customer-order__order-info-row">
+                <span class="info-row-title">{{ 'customer.orders.reason' | t }} :</span>
+                <span class="info-row-value">{{ order.cancel_reason_label }}</span>
+              </div>   
+            {% endif %}
+          </div>
+          <div class="customer-order__details-table">
+            <div class="customer-order__table-row customer-order__table-row-header">
+              <div class="customer-order__table-header-title">{{ 'sections.cart.headings.product' | t }}</div>
+              <div class="customer-order__table-header-title">{{ 'sections.cart.headings.price' | t }}</div>
+              <div class="customer-order__table-header-title">{{ 'sections.cart.headings.quantity_line' | t }}</div>
+              <div class="customer-order__table-header-title">{{ 'sections.cart.headings.total_line' | t }}</div>
+            </div>
+            {% for line_item in order.line_items %}
+              <div class="customer-order__table-row customer-order__table-row-value">
+                <div class="customer-order__table-order-product">
+                  {{
+                    line_item.product.featured_image | image_url 
+                    | image_url: width: 300
+                    | image_tag
+                  }}
+                  <div class="product-order-title">{{ line_item.title }}</div>
+                </div>
+                <div class="customer-order__table-order-price">{{ line_item.unit_price | money }}</div>
+                <div class="customer-order__table-order-qte">{{ line_item.quantity }}</div>
+                <div class="customer-order__table-order-total">{{ line_item.final_line_price | money }}</div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="order-totals__table">
+            <div class="order-totals__table-row">
+              <div class="order-totals__table-row-title">{{ 'customer.order.subtotal' | t }}</div>
+              <div class="order-totals__table-row-value">{{ order.subtotal_price | money }}</div>
+            </div>
+            <div class="order-totals__table-row">
+              <div class="order-totals__table-row-title">{{ 'customer.order.discount' | t }}</div>
+              <div class="order-totals__table-row-value">{{ order.total_discounts | money }}</div>
+            </div>
+            <div class="order-totals__table-row">
+              <div class="order-totals__table-row-title">
+                <span>{{ 'customer.order.shipping' | t }}</span>
+                <span class="desc">( Standard )</span>
+              </div>
+              <div class="order-totals__table-row-value">{{ order.shipping_price | money }}</div>
+            </div>
+            <div class="order-totals__table-row">
+              <div class="order-totals__table-row-title">
+                <span>{{ 'customer.order.tax' | t }}</span>
+                <span class="desc">( DE MwSt 19.0% )</span>
+              </div>
+              <div class="order-totals__table-row-value">{{ order.tax_price | money }}</div>
+            </div>
+            <div class="order-totals__table-row order-totals__table-row-total">
+              <div class="order-totals__table-row-title">{{ 'customer.order.total' | t }}</div>
+              <div class="order-totals__table-row-value">{{ order.total_price | money }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="customer-order__address-content">
+          <div class="customer-order__address-billing-table">
+            <div class="address-billing-table__header">
+              <span class="address-billing-table__header-title">{{ 'customer.order.billing_address' | t }}</span>
+            </div>
+            <div class="address-billing-table__content">
+              <div class="address-billing-table__payment-status">
+                <span class="payment-status-title">{{ 'customer.order.payment_status' | t }}:</span>
+                {% if order.financial_status == 'paid' %}
+                  <div class="payment-status-value">
+                    <div class="bubble">‎</div>
+                    <span class="status__text">{{ order.financial_status_label }}</span>
+                  </div>
+                {% else %}
+                  <div class="payment-status-value fail">
+                    <div class="bubble">‎</div>
+                    <span class="status__text">{{ order.financial_status_label }}</span>
+                  </div>
+              {% endif %}
+              </div>
+              <div class="main-table__info">
+                <div class="customer__name">{{ order.customer.name }}</div>
+                <div class="customer__address">{{ order.billing_address | format_address }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="customer-order__address-shipping-table">
+            <div class="address-shipping-table__header">
+              <span class="address-shipping-table__header-title">{{ 'customer.order.shipping_address' | t }}</span>
+            </div>
+            <div class="address-shipping-table__content">
+              {% if order.fulfillment_status == 'unfulfilled' %}
+                <div class="address-shipping-table__shipping-status fail">
+                  <span class="shipping-status-title">{{ 'customer.order.shipping_address' | t }}:</span>
+                  <div class="shipping-status-value">{{ order.fulfillment_status_label }}</div>
+                </div>
+                {% else %}
+                <div class="address-shipping-table__shipping-status">
+                  <span class="shipping-status-title">{{ 'customer.order.order_status' | t }}:</span>
+                  <div class="shipping-status-value">{{ order.fulfillment_status_label }}</div>
+                </div>
+              {% endif %}
+          
+              <div class="main-table__info">
+                <div class="customer__name">{{ order.customer.name }}</div>
+                <div class="customer__address">{{ order.shipping_address | format_address }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="customer-order__content--mobile">
+    <div class="customer-order__inner scroll-trigger animate--slide-in">
+      <a class="customer-order__back-button" href="{{ routes.account_url }}">
+        <svg class="back-svg" xmlns="http://www.w3.org/2000/svg" width="9" height="18" viewBox="0 0 9 18" fill="none">
+          <path id="Pfad 980" d="M8.42969 17L5.00112 13.0001L1.57254 9L8.42969 1" stroke="#212121" stroke-width="1.5"/>
+        </svg>
+        <span class="back-button__text">{{ 'customer.account.order_number_text' | t }} {{ order.confirmation_number }}</span>
+      </a>
+      <div class="main-order__table">
+        <div class="main-order__table-info">
+          <div class="main-order__table-info-row">
+            <div class="row-title">{{ 'customer.orders.placed_on' | t }}:</div>
+            <div class="row-value">{{ order.created_at | date: "%-d. %B %Y um %H:%M" }}</div>
+          </div>
+          <div class="main-order__table-info-row">
+            <div class="row-title">{{ 'customer.orders.order_number' | t }}</div>
+            <div class="row-value">{{ order.created_at | date: "%-d. %B %Y um %H:%M" }}</div>
+          </div>
+          {% if order.cancelled %}
+          <div class="main-order__table-info-row">
+            <div class="row-title">{{ 'customer.orders.reason' | t }}:</div>
+            <div class="row-value">{{ order.cancel_reason_label }}</div>
+          </div>
+          {% endif %}
+        </div>
+        <div class="tables-seperator">‎ </div>
+        <div class="main-order__table-products">
+          {% for line_item in order.line_items %}
+            <div class="main-order__table-products-row">
+              {{
+                line_item.product.featured_image | image_url 
+                | image_url: width: 300
+                | image_tag: class: 'row-image'
+              }}
+              <div class="row-title">{{ line_item.title }}</div>
+              <div class="row-price">
+                <div class="row-price_unit">{{ line_item.original_line_price | money }}</div>
+                <div class="row-qte">x{{ line_item.quantity }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="tables-seperator">‎ </div>
+        <div class="main-order__table-totals-info">
+          <div class="main-order__table-totals-info-row">
+            <div class="row-title">{{ 'customer.order.subtotal' | t }}:</div>
+            <div class="row-value">{{ order.subtotal_price | money }}</div>
+          </div>
+          <div class="main-order__table-totals-info-row">
+            <div class="row-title">{{ 'customer.order.discount' | t }}:</div>
+            <div class="row-value">-{{ order.total_discounts | money }}
+          </div>
+          </div>
+          <div class="main-order__table-totals-info-row">
+            <div class="row-title">
+              <span class="title_text">{{ 'customer.order.shipping' | t }}:</span>
+              <span class="title_desc">( Standard )</span>
+            </div>
+            <div class="row-value">{{ order.shipping_price | money }}</div>
+          </div>
+          <div class="main-order__table-totals-info-row">
+            <div class="row-title">
+              <span class="title_text">{{ 'customer.order.tax' | t }}:</span>
+              <span class="title_desc">( DE MwSt 19.0% )</span>
+            </div>
+            <div class="row-value">{{ order.tax_price | money }}</div>
+          </div>
+        </div>
+        <div class="tables-seperator">‎ </div>
+        <div class="main-order__total">
+          <div class="main-order__total-title">{{ 'sections.cart.headings.total_line' | t }}:</div>
+          <div class="main-order__total-value">{{ order.total_price | money }}</div>
+        </div>
+      </div>  
+      <a class="order__button">{{ 'customer.orders.order_again' | t }}</a>
+      <div class="customer-order__address-content">
+        <div class="customer-order__address-billing-table">
+          <div class="address-billing-table__header">
+            <span class="address-billing-table__header-title">{{ 'customer.order.billing_address' | t }}</span>
+          </div>
+          <div class="address-billing-table__content">
+            <div class="address-billing-table__payment-status">
+              <span class="payment-status-title">{{ 'customer.order.payment_status' | t }}:</span>
+              {% if order.financial_status == 'paid' %}
+                <div class="payment-status-value">
+                  <div class="bubble">‎</div>
+                  <span class="status__text">{{ order.financial_status_label }}</span>
+                </div>
+              {% else %}
+                <div class="payment-status-value fail">
+                  <div class="bubble">‎</div>
+                  <span class="status__text">{{ order.financial_status_label }}</span>
+                </div>
+            {% endif %}
+            </div>
+            <div class="main-table__info">
+              <div class="customer__name">{{ order.customer.name }}</div>
+              <div class="customer__address">{{ order.billing_address | format_address }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="customer-order__address-shipping-table">
+          <div class="address-shipping-table__header">
+            <span class="address-shipping-table__header-title">{{ 'customer.order.shipping_address' | t }}</span>
+          </div>
+          <div class="address-shipping-table__content">
+            {% if order.fulfillment_status == 'unfulfilled' %}
+              <div class="address-shipping-table__shipping-status fail">
+                <span class="shipping-status-title">{{ 'customer.order.shipping_address' | t }}:</span>
+                <div class="shipping-status-value">{{ order.fulfillment_status_label }}</div>
+              </div>
+              {% else %}
+              <div class="address-shipping-table__shipping-status">
+                <span class="shipping-status-title">{{ 'customer.order.shipping_address' | t }}:</span>
+                <div class="shipping-status-value">{{ order.fulfillment_status_label }}</div>
+              </div>
+            {% endif %}
+        
+            <div class="main-table__info">
+              <div class="customer__name">{{ order.customer.name }}</div>
+              <div class="customer__address">{{ order.shipping_address | format_address }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> 
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-order.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

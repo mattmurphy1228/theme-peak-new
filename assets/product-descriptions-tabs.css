@@ -1,0 +1,707 @@
+.tabs_description_container {
+  padding-top: 24px;
+  padding-bottom: 24px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.tabs_description_container .description_desktop {
+  display: none;
+}
+.tabs_description_container .description_mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  height: fit-content;
+}
+.tabs_description_container .description_mobile .dropdown_tab {
+  transition: all 1s;
+  width: 100%;
+  height: 76px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--Grey, #b1b1b1);
+  overflow-x: hidden;
+}
+.tabs_description_container .description_mobile .dropdown_tab .tab_title_container {
+  flex-shrink: 0;
+  width: 100%;
+  padding: 18px 0;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.tabs_description_container .description_mobile .dropdown_tab .tab_title_container .title_txt {
+  color: var(--Black, #212121);
+  /* 320/H2 */
+  font-family: Kanit;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 23.4px */
+  text-transform: uppercase;
+}
+.tabs_description_container .description_mobile .dropdown_tab .tab_title_container svg {
+  width: 16px;
+  height: 16px;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text {
+  overflow-x: hidden;
+  padding-bottom: 24px;
+  flex-shrink: 0;
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  font-family: Kanit;
+  flex-direction: column;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__description {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__description
+  .zutaten-naehrwerte__title {
+  color: var(--Black, #212121);
+  /* 1920/H3 */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 26px */
+  text-transform: uppercase;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__description
+  .zutaten__description
+  *,
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__description
+  .zutaten__description {
+  color: var(--Black, #212121);
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  line-height: 170%; /* 27.2px */
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  > div {
+  flex: 1;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  select {
+  appearance: none; /* Removes the default arrow */
+  -moz-appearance: none; /* For Firefox */
+  -webkit-appearance: none; /* For Safari and Chrome */
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNyIgdmlld0JveD0iMCAwIDI2IDI3IiBmaWxsPSJub25lIj4KPGcgaWQ9Ikljb25seS9MaWdodC9BcnJvdyAtIFVwIENpcmNsZSI+CjxnIGlkPSJBcnJvdyAtIFVwIENpcmNsZSI+CjxwYXRoIGlkPSJTdHJva2UgMyIgZD0iTTkuMjM5NzUgMTEuOTM3NUwxMyAxNS43MTRMMTYuNzYwMiAxMS45Mzc1IiBzdHJva2U9IiMyMTIxMjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo=') !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  width: 180px;
+  padding: 8px;
+  height: 43px;
+  color: var(--Black, #212121);
+  text-align: left;
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+  border-radius: 5px;
+  border: 1px solid var(--Dark-grey, #7b7b7b);
+  background: var(--White, #fff);
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  table,
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  .metafieldSelect {
+  min-width: unset !important;
+  color: var(--Black, #212121);
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  table
+  thead
+  tr,
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  .metafieldSelect
+  thead
+  tr {
+  background: #dad5c9 !important;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  table
+  th,
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  table
+  td,
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  .metafieldSelect
+  th,
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text.zutaten-naehrwerte__description-wrapper
+  .zutaten-naehrwerte__description-container
+  .zutaten-naehrwerte__table
+  .metafieldSelect
+  td {
+  padding: 8px !important;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .product-description__title {
+  color: var(--Black, #212121);
+  /* 320/H1 */
+  font-family: Kanit;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 26px */
+  text-transform: uppercase;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .product-description__title span {
+  color: var(--Solid-gold, #e6c475);
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .prodcut-description__badges {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 8px;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text
+  .prodcut-description__badges
+  .product-description__badge {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(100.82deg, #eab74d 5.49%, #fcf6ba 42.94%, #fefacf 48.94%, #fbf5b7 55.67%, #d59624 99.83%);
+  border: 1px solid #e6c475;
+}
+.tabs_description_container
+  .description_mobile
+  .dropdown_tab
+  .description_text
+  .prodcut-description__badges
+  .product-description__badge
+  img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text table {
+  width: 100% !important;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text table th {
+  word-wrap: break-word;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field p,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h1,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h2,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field div,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field img {
+  width: 100%;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field p:empty {
+  margin-top: respDimM(-10);
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h2,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h2 {
+  font-family: Kanit;
+  font-size: 160px;
+  line-height: 170%;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field p,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field p b,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field p a {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field ul li,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field ul li,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field ol li,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field ol li {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h3 b,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h3 {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 19px;
+}
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h1 b,
+.tabs_description_container .description_mobile .dropdown_tab .description_text .metafield-rich_text_field h1 {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 19px;
+}
+.tabs_description_container .description_mobile .dropdown_tab:nth-last-child(1) {
+  border-bottom: none;
+}
+.tabs_description_container .description_mobile .dropdown_tab.active_dropdow_tab {
+  height: fit-content;
+}
+.tabs_description_container .description_mobile .dropdown_tab.active_dropdow_tab .tab_title_container svg {
+  transform: rotate(180deg);
+}
+.tabs_description_container table {
+  font-size: 14px;
+  text-align: left;
+  width: 100%;
+}
+.tabs_description_container table tr {
+  padding: 0.5rem;
+}
+.tabs_description_container table tr:nth-child(2n) {
+  background-color: #f7f6f2;
+}
+
+@media screen and (min-width: 960px) {
+  .tabs_description_container {
+    width: 100%;
+    display: flex;
+    margin-top: 80px;
+  }
+  .tabs_description_container ul {
+    list-style-type: none;
+  }
+  .tabs_description_container .description_desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 41px;
+    width: 100%;
+  }
+  .tabs_description_container .description_desktop .tabs_container {
+    width: fit-content;
+    height: 68px;
+    display: flex;
+    background-color: #f7f6f2;
+    padding-top: 17px;
+    padding-bottom: 17px;
+    padding-left: 30px;
+    padding-right: 30px;
+    gap: 16px;
+  }
+  .tabs_description_container .description_desktop .tabs_container .tab_choice_item {
+    height: 100%;
+    width: fit-content;
+    display: flex;
+    color: #7b7b7b;
+    /* 1920/H3 */
+    font-family: Kanit, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal; /* 26px */
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tabs_description_container .description_desktop .tabs_container .tab_choice_item.active_tab {
+    font-weight: 500;
+    color: #212121;
+  }
+  .tabs_description_container .description_desktop .tabs_container .divider {
+    height: 100%;
+    background-color: rgb(158, 149, 129);
+    width: 1px;
+  }
+  .tabs_description_container .description_desktop .tabs_container .divider:nth-last-child(1) {
+    display: none;
+  }
+  .tabs_description_container .description_desktop .description {
+    width: 100%;
+    height: fit-content;
+    color: var(--color-text_color_primary);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 48px;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__description {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__description
+    .zutaten-naehrwerte__title {
+    color: var(--Black, #212121);
+    /* 1920/H3 */
+    font-family: Kanit;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 26px */
+    text-transform: uppercase;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__description
+    .zutaten__description
+    *,
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__description
+    .zutaten__description {
+    color: var(--Black, #212121);
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    line-height: 170%; /* 27.2px */
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    > div {
+    flex: 1;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    select {
+    appearance: none; /* Removes the default arrow */
+    -moz-appearance: none; /* For Firefox */
+    -webkit-appearance: none; /* For Safari and Chrome */
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNyIgdmlld0JveD0iMCAwIDI2IDI3IiBmaWxsPSJub25lIj4KPGcgaWQ9Ikljb25seS9MaWdodC9BcnJvdyAtIFVwIENpcmNsZSI+CjxnIGlkPSJBcnJvdyAtIFVwIENpcmNsZSI+CjxwYXRoIGlkPSJTdHJva2UgMyIgZD0iTTkuMjM5NzUgMTEuOTM3NUwxMyAxNS43MTRMMTYuNzYwMiAxMS45Mzc1IiBzdHJva2U9IiMyMTIxMjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo=') !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    width: 180px;
+    padding: 8px;
+    height: 43px;
+    color: var(--Black, #212121);
+    text-align: left;
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+    border-radius: 5px;
+    border: 1px solid var(--Dark-grey, #7b7b7b);
+    background: var(--White, #fff);
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    table,
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    .metafieldSelect {
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    table
+    thead
+    tr,
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    .metafieldSelect
+    thead
+    tr {
+    background: #dad5c9 !important;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    table
+    th,
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    table
+    td,
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    .metafieldSelect
+    th,
+  .tabs_description_container
+    .description_desktop
+    .description.zutaten-naehrwerte__description-wrapper
+    .zutaten-naehrwerte__description-container
+    .zutaten-naehrwerte__table
+    .metafieldSelect
+    td {
+    padding: 8px !important;
+  }
+  .tabs_description_container .description_desktop .description .product-description__title {
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%;
+    max-width: 997px;
+  }
+  .tabs_description_container .description_desktop .description .product-description__title span {
+    color: var(--Solid-gold, #e6c475);
+  }
+  .tabs_description_container .description_desktop .description .prodcut-description__badges {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 15px;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description
+    .prodcut-description__badges
+    .product-description__badge {
+    flex-shrink: 0;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+      100.82deg,
+      #eab74d 5.49%,
+      #fcf6ba 42.94%,
+      #fefacf 48.94%,
+      #fbf5b7 55.67%,
+      #d59624 99.83%
+    );
+    border: 1px solid #e6c475;
+  }
+  .tabs_description_container
+    .description_desktop
+    .description
+    .prodcut-description__badges
+    .product-description__badge
+    img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field p,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h1,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h2,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field div,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field img {
+    width: 100%;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field ul {
+    margin-left: 20px;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field p:empty {
+    margin-top: respDim(-52);
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h2,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h2 {
+    font-family: Kanit;
+    font-size: 14px;
+    line-height: 170%;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field p,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field p b,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field p a {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field ul li,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field ul li,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field ol li,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field ol li {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h3 b,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h3 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 41px;
+  }
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h1 b,
+  .tabs_description_container .description_desktop .description .metafield-rich_text_field h1 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 41px;
+  }
+  .tabs_description_container .description_mobile {
+    display: none;
+  }
+  .tabs_description_container table {
+    font-family: Kanit;
+    font-size: 16px;
+  }
+
+  table tr:first-child {
+    background: #dad5c9;
+  }
+
+  table tr:first-child td{
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: bold;
+    line-height: 170%;
+  }
+}

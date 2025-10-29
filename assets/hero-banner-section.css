@@ -1,0 +1,131 @@
+.hero_banner__container {
+  width: 100%;
+  display: flex;
+  position: relative;
+  border-radius: 0px 0px 5px 5px;
+  aspect-ratio: auto 593/593;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 48px;
+}
+.hero_banner__container .hero_banner__back-layer:empty {
+  display: block;
+}
+.hero_banner__container .hero_banner__back-layer {
+  width: 100%;
+  height: 100%;
+  background-color: #f8f8fa;
+  position: absolute;
+  z-index: -1;
+}
+.hero_banner__container .hero_banner__wrapper {
+  width: fit-content;
+  height: 100%;
+  display: flex;
+  cursor: grab;
+}
+.hero_banner__container .hero_banner__wrapper .hero_banner__block {
+  flex-shrink: 0;
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  position: relative;
+}
+.hero_banner__container .hero_banner__wrapper .hero_banner__block .overlay {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.0196078431);
+  z-index: 1;
+}
+.hero_banner__container .hero_banner__wrapper .hero_banner__block .hero_banner__img-desktop {
+  display: none;
+}
+.hero_banner__container .hero_banner__wrapper .hero_banner__block .hero_banner__img-mobile {
+  display: block;
+}
+.hero_banner__container .hero_banner__wrapper .hero_banner__block img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  position: absolute;
+}
+.hero_banner__container .hero__swiper-pagination {
+  display: flex;
+  gap: 7px;
+  bottom: 27px;
+  width: fit-content !important;
+}
+.hero_banner__container .hero__swiper-pagination span:empty {
+  display: block;
+}
+.hero_banner__container .hero__swiper-pagination .swiper-pagination-bullet {
+  border-radius: 50%;
+  background-color: #B1B1B1;
+  margin: 0;
+}
+.hero_banner__container .hero__swiper-pagination .swiper-pagination-bullet-active {
+  background-color: #212121;
+  opacity: 1;
+}
+
+@media screen and (min-width: 960px) {
+  .hero_banner__container {
+    width: 100%;
+    display: flex;
+    position: relative;
+    border-radius: 0;
+    aspect-ratio: auto 1440/374;
+    overflow: hidden;
+    padding-bottom: 32px;
+  }
+  .hero_banner__container .hero_banner__wrapper {
+    width: fit-content;
+    height: 100%;
+    display: flex;
+    cursor: grab;
+  }
+  .hero_banner__container .hero_banner__wrapper .hero_banner__block {
+    flex-shrink: 0;
+    width: 100vw;
+    height: 100%;
+    display: flex;
+    position: relative;
+  }
+  .hero_banner__container .hero_banner__wrapper .hero_banner__block .overlay {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.0196078431);
+    z-index: 1;
+  }
+  .hero_banner__container .hero_banner__wrapper .hero_banner__block .hero_banner__img-desktop {
+    display: block;
+  }
+  .hero_banner__container .hero_banner__wrapper .hero_banner__block .hero_banner__img-mobile {
+    display: none;
+  }
+  .hero_banner__container .hero_banner__wrapper .hero_banner__block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    position: absolute;
+  }
+  .hero_banner__container .hero__swiper-pagination {
+    display: flex;
+    gap: 7px;
+    bottom: 0;
+  }
+  .hero_banner__container .hero__swiper-pagination span:empty {
+    display: block;
+  }
+  .hero_banner__container .hero__swiper-pagination .swiper-pagination-bullet {
+    border-radius: 50%;
+    background-color: #B1B1B1;
+    margin: 0;
+  }
+  .hero_banner__container .hero__swiper-pagination .swiper-pagination-bullet-active {
+    background-color: #212121;
+    opacity: 1;
+  }
+}

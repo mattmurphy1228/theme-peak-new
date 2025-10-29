@@ -1,0 +1,273 @@
+<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+
+{{ 'header-section.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'mega-menu-snippet.css' | asset_url | stylesheet_tag }}
+<header-component class="section-header" currency="{{ '0' | money }}">
+  <header class="header_menu_container  header-wrapper">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+      <symbol id="icon-search" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M5.05225 8.55888C5.30941 5.98174 6.4629 3.84945 8.44607 2.20143C12.1158 -0.847779 17.5238 -0.78396 21.1306 2.7345C24.3818 5.90666 24.99 10.938 22.3376 14.8412C20.972 16.8515 19.0818 18.1758 16.7138 18.7323C13.7095 19.439 10.9802 18.7708 8.47892 16.8637C8.42448 16.9435 8.38224 17.0317 8.31748 17.0974C6.16538 19.2522 4.01139 21.4061 1.85741 23.5581C1.77481 23.6407 1.69128 23.7242 1.59836 23.7946C1.04462 24.2169 0.245906 23.9579 0.0459931 23.2925C-0.0863432 22.8514 0.0788426 22.5051 0.388566 22.1963C2.56038 20.0284 4.72939 17.8567 6.9012 15.6887C6.9669 15.623 7.05231 15.5789 7.14147 15.5151C5.51496 13.4194 4.79696 11.1257 5.05319 8.55982L5.05225 8.55888ZM14.4913 17.0017C18.6763 16.9885 21.9772 13.6193 21.9838 9.50865C21.9904 5.38391 18.62 2.01467 14.4932 2.01561C10.3673 2.01561 6.99318 5.38766 6.99506 9.50677C6.996 13.6249 10.3701 17.0139 14.4922 17.0007L14.4913 17.0017Z" fill="black"></path>
+      </symbol>
+      <symbol id="icon-reset" class="icon icon-close" fill="none" viewBox="0 0 18 18" stroke="currentColor">
+        <circle r="8.5" cy="9" cx="9" stroke-opacity="0.2"></circle>
+        <path d="M6.82972 6.82915L1.17193 1.17097" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"></path>
+        <path d="M1.22896 6.88502L6.77288 1.11523" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"></path>
+      </symbol>
+
+      <symbol id="icon-close" class="icon icon-close" fill="none" viewBox="0 0 18 17">
+        <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+      </path></symbol>
+    </svg>
+    <div class="search_wrapper">
+      <div class="search_bar_container">
+        <div class="search_bar">
+          <div class="input_search_container">
+            <input type="text" id="search" placeholder="Suchen">
+            <div class="remove_search_btn">
+              <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                  <use xlink:href="#icon-reset">
+                </use>
+              </svg>
+            </div>
+            <div class="search_results_container">
+              <svg class="spinner" viewBox="0 0 50 50">
+                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+              </svg>
+              <div class="main_search_results_container">
+                <div class="suggestions_search_results">
+                  <div class="suggestions_wrapper">
+                    <h2 class="title_search_section">VORSCHLÄGE</h2>
+                    <div class="links_search_section"></div>
+                  </div>
+                  <div class="suggestions_wrapper">
+                    <h2 class="title_search_section">SEITEN</h2>
+                    <div class="links_search_section"></div>
+                  </div>
+                </div>
+                <div class="products_suggestions_container">
+                  <h2 class="title_search_section">PRODUKTE</h2>
+                  <div class="links_search_section"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="close_search_bar">
+            <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                <use href="#icon-close">
+              </use>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="dark_overlay"></div>
+    </div>
+    <div class="header_wrapper">
+      {% render 'header-drawer' %}
+      <a class="logo_container" href="/"
+        ><img class="logo_img" alt="Shop Logo" src="{{ settings.logo | image_url }}" width="250" height="240"
+      ></a>
+      {% style %}
+        .logo_container .logo_img{
+            max-width: 300px;
+            width: {{ settings.logo_width_desktop }}vw !important;
+            height: fit-content !important;
+          }
+          @media screen and (max-width: 1445px){
+            .logo_container .logo_img{
+            width: {{ settings.logo_width_desktop }}px !important;
+            height: fit-content !important;
+          }
+          }
+         @media screen and (max-width: 550px) {
+          .logo_container .logo_img{
+            width: {{ settings.logo_width_mobile }}px !important;
+          }
+         }
+      {% endstyle %}
+      <nav class="menu_container">
+        {% for menu_item in section.settings.menu.links %}
+          {% assign corresponding_block = '' %}
+          {% for block in section.blocks %}
+            {% if block.settings.menu_item_title == menu_item.title %}
+              {% assign corresponding_block = block %}
+            {% endif %}
+          {% endfor %}
+
+          {% if menu_item.levels == 0 %}
+            <a class="menu__link" href="{{ menu_item.url }}">{{ menu_item.title }}</a>
+          {% elsif menu_item.levels == 1 %}
+            <div class="dropdown">
+              <button
+                class="dropdown-toggle menu__dropdown-button"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                {{ menu_item.title }}
+              </button>
+              <ul class="dropdown-menu">
+                {% for link in menu_item.links %}
+                  <li>
+                    <a class="dropdown-item" href="{{ link.url }}">{{ link.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% elsif menu_item.levels == 2 %}
+            <div class="menu_item_link">
+              <div class="mega_menu">
+                {% if corresponding_block.settings.products_section_collection.title
+                  and corresponding_block.settings.products_collection_title
+                %}
+                  <div class="product_menu_list">
+                    <span class="title_product_menu_list">
+                      {{- corresponding_block.settings.products_collection_title -}}
+                    </span>
+                    <div class="products_col">
+                      {%- for product in corresponding_block.settings.products_section_collection.products limit: 5 -%}
+                        <a class="product_line" style="text-decoration:none;" href="{{ product.url }}">
+                          <img class="product_img" src="{{ product.featured_image | image_url }}" height="" width="">
+                          <span class="product_title">{{ product.title }}</span>
+                        </a>
+                      {%- endfor -%}
+
+                      <a class="show-more" href="{{ corresponding_block.settings.products_section_collection.url }}">
+                        {{- 'general.show_more' | t -}}
+                      </a>
+                    </div>
+                  </div>
+                {% endif %}
+
+                <div class="main_links_container">
+                  <div class="links_container_wrapper">
+                    {% for submenu in menu_item.links %}
+                      <div class="links_container">
+                        <span class="title_nav_links">{{ submenu.title }}</span>
+                        <div class="links-container__row">
+                          {% assign link_count = 0 %}
+                          <div class="links_container_col">
+                            {% for link in submenu.links %}
+                              {% assign link_modulo = link_count | modulo: 8 %}
+                              {% if link_count != 0 and link_modulo == 0 %}
+                                </div>
+                                <!-- Start a new column after every 8 links -->
+                                <div class="links_container_col">
+                              {% endif %}
+
+                              <a class="link_title" style="text-decoration:none;" href="{{ link.url }}">
+                                {{- link.title }}
+                                {% if link.type == 'collection_link' %}
+                                  {% assign handle = link.handle %}
+                                  {% if collections[handle].metafields.custom.link_tag %}
+                                    <span class="badge_link">
+                                      {{- collections[handle].metafields.custom.link_tag -}}
+                                    </span>
+                                  {% endif %}
+                                {% endif %}
+                              </a>
+
+                              {% assign link_count = link_count | plus: 1 %}
+                            {% endfor %}
+                          </div>
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+              <a class="main_link" href="{{ menu_item.url }}">{{ menu_item.title }}</a>
+            </div>
+          {% endif %} 
+        {% endfor %}
+      </nav>
+      <div class="icons_links_container">
+        <a class="user_icon"           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"> {% render 'icon-account' %} </a>
+        <a class="search_icon">{% render 'icon-zoom' %}</a>
+        <a class="cart_icon" id="cart-icon-bubble">
+          <h5>{{ cart.item_count }}</h5>
+          {% render 'icon-cart' %}
+        </a>
+      </div>
+    </div>
+  </header>
+</header-component>
+<script src="{{ 'header-component.js' | asset_url }}" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Get all dropdown elements
+    const dropdowns = document.querySelectorAll('.dropdown');
+
+    dropdowns.forEach((dropdown) => {
+      // Show dropdown menu on hover
+      dropdown.addEventListener('mouseenter', function () {
+        const menu = dropdown.querySelector('.dropdown-menu');
+        const button = dropdown.querySelector('.dropdown-toggle');
+        menu.classList.add('show');
+        button.setAttribute('aria-expanded', 'true');
+      });
+
+      // Hide dropdown menu when not hovered
+      dropdown.addEventListener('mouseleave', function () {
+        const menu = dropdown.querySelector('.dropdown-menu');
+        const button = dropdown.querySelector('.dropdown-toggle');
+        menu.classList.remove('show');
+        button.setAttribute('aria-expanded', 'false');
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "radio",
+      "label": "Select Header Type",
+      "id": "header_type",
+      "info": "t:sections.header.settings.logo_help.content",
+      "options": [
+        {
+          "value": "sticky",
+          "label": "Sticky"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed"
+        }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Header Menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_item_image",
+      "name": "Menu Item Image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item_title",
+          "label": "Top Level Menu Item Title"
+        },
+        {
+          "type": "collection",
+          "id": "products_section_collection",
+          "label": "Products Section Collection"
+        },
+        {
+          "type": "text",
+          "id": "products_collection_title",
+          "label": "Products Collection Title"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

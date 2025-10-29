@@ -1,0 +1,31 @@
+{% comment %}
+  Renders Cart Items
+
+  Accepts:
+  - item: {Object} cart item object
+  Usage:
+  {% render 'cart-item-snippet', line:line
+    item: item
+  %}
+{% endcomment %}
+
+{{ 'cart-item-snippet.css' | asset_url | stylesheet_tag }}
+
+<cart-item-component line="{{ line }}" quantity="{{ item.quantity }}" id="cart-item-{{ line }}">
+  <div class="cart_item_container">
+    <img class="product_img" src="{{ item.image |  image_url  }}" height="" width="">
+    <div class="item_info">
+      <div class="col_title_price">
+        <h5 class="item_title">{{ item.title }}</h5>
+        <h6 class="item_price">{{ item.price | money }}</h6>
+      </div>
+      <div class="qte_container">
+        <div class="qte_minus"><span>-</span></div>
+        <span class="qte"><input type="number" id="qte" value="{{ item.quantity }}"></span>
+        <div class="qte_plus"><span>+</span></div>
+        <img class="delete_image" width="" height="" src="{{ "delete.png" | asset_url }}">
+      </div>
+    </div>
+  </div>
+  <span class="error_quantity hide_error">Diese Menge kann nicht hinzugefügt werden.</span>
+</cart-item-component>

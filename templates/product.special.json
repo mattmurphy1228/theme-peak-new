@@ -1,0 +1,140 @@
+{
+  "sections": {
+    "faq-section": {
+      "type": "faq-section",
+      "blocks": {
+        "question_answer_block_MCMLbz": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_X4pNzk": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_rHF33k": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_F4Ug8r": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_xyiFPH": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_WwfX4w": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_7PM9W6": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_JGNGBp": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        }
+      },
+      "block_order": [
+        "question_answer_block_MCMLbz",
+        "question_answer_block_X4pNzk",
+        "question_answer_block_rHF33k",
+        "question_answer_block_F4Ug8r",
+        "question_answer_block_xyiFPH",
+        "question_answer_block_WwfX4w",
+        "question_answer_block_7PM9W6",
+        "question_answer_block_JGNGBp"
+      ],
+      "settings": {
+        "title_section": "häufig gestellte fragen",
+        "title_header_type": "h1",
+        "url_section": ""
+      }
+    },
+    "contact-banner": {
+      "type": "contact-banner-section",
+      "settings": {
+        "url_section": "",
+        "title_section": "du hast noch fragen?",
+        "title_header_type": "h1",
+        "subtitle_section": "Dann lass dich jetzt gerne von Till oder Jana beraten. Wir stehen dir für alle Informationen zur Seite",
+        "button_txt": "kontaktiere uns"
+      }
+    },
+    "badges-scroll": {
+      "type": "badges-scroll-section",
+      "blocks": {
+        "badge_item_VYfgbe": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Gratis Versand ab 50€",
+            "desc_badge": "In 1-3 Werktagen mit DHL bei dir zu Hause",
+            "badge_img": "shopify:\/\/shop_images\/shipping.svg"
+          }
+        },
+        "badge_item_3HGDy7": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Kunde ist König",
+            "desc_badge": "Wir freuen uns auf deine Anfrage und antworten so schnell wie möglich",
+            "badge_img": "shopify:\/\/shop_images\/crow.svg"
+          }
+        },
+        "badge_item_TipC3n": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Flexibel zahlen",
+            "desc_badge": "Zahle sicher und flexibel mit Klarna, Paypal und Co",
+            "badge_img": "shopify:\/\/shop_images\/payment.svg"
+          }
+        },
+        "badge_item_dmr8e3": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Ganz ohne Risiko",
+            "desc_badge": "Top Bewertungen und 30 Tage Zufriedenheitsgarantie",
+            "badge_img": "shopify:\/\/shop_images\/good.svg"
+          }
+        }
+      },
+      "block_order": [
+        "badge_item_VYfgbe",
+        "badge_item_3HGDy7",
+        "badge_item_TipC3n",
+        "badge_item_dmr8e3"
+      ],
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "faq-section",
+    "contact-banner",
+    "badges-scroll"
+  ]
+}

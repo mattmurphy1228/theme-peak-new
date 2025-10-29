@@ -1,0 +1,181 @@
+{
+  "sections": {
+    "card-badges": {
+      "type": "card-badges-section",
+      "blocks": {
+        "badge_block_7YqAQF": {
+          "type": "badge_block",
+          "settings": {
+            "badge_txt": "Für jeden Euro Bestellwert erhältst du Bonuspunkte auf dein Kundenkonto",
+            "badge_img": "shopify:\/\/shop_images\/gift.png"
+          }
+        },
+        "badge_block_qbmH8G": {
+          "type": "badge_block",
+          "settings": {
+            "badge_txt": "Mit den Bonuspunkte kannst du dir hochwertige Prämien sichern",
+            "badge_img": "shopify:\/\/shop_images\/badge_c3650a1d-6ad3-44a5-a200-670136b2e6be.png"
+          }
+        }
+      },
+      "block_order": [
+        "badge_block_7YqAQF",
+        "badge_block_qbmH8G"
+      ],
+      "settings": {
+        "card_paragraph": "Wir möchten uns für Deine Treue auf diese Art bedanken und Deinen geschätzten Einkauf bei uns honorieren. Sammele mit jedem Deiner Einkäufe in unserem Online-Shop PEAK Bonuspunkte und sichere Dir attraktive Bonusartikel! Dabei entspricht 1 € Bestellwert 100 Punkten. Es gilt der Betrag nach Abzug von Rabatten. Versandkosten werden auch nicht berücksichtigt. Die gesammelten Punkte kannst Du anschließend ab Deinem nächsten Einkauf bei unseren ausgewählten Bonusartikeln einlösen und Dir somit hochwertige Prämien nach Wahl sichern. Die Auswahl der Bonusartikel findest Du hier.",
+        "card_footer_txt": "NOCH KEIN MITGLEID?",
+        "cta_button_txt": "HIER ANMELDEN",
+        "url_btn": "\/blogs\/news",
+        "cta_card_title": "HIER ANMELDEN",
+        "cta_card_paragraph": "Newsletter-Text und Hinweis auf Whatsapp in einem sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum"
+      }
+    },
+    "about-us": {
+      "type": "about-us-section",
+      "settings": {
+      }
+    },
+    "contact_card_email_section_fGpT4X": {
+      "type": "contact-card-email-section",
+      "settings": {
+        "cta_card_image": "shopify:\/\/shop_images\/banner_collection_hero_e267f0df-7acf-4d80-bd8d-8d59e07743c4.png",
+        "cta_card_title": "bleibe auf dem laufenden",
+        "cta_card_paragraph": "Newsletter-Text und Hinweis auf Whatsapp in einem sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum"
+      }
+    },
+    "faq-section": {
+      "type": "faq-section",
+      "blocks": {
+        "question_answer_block_MCMLbz": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_X4pNzk": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_rHF33k": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_F4Ug8r": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_xyiFPH": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_WwfX4w": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_7PM9W6": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "question_answer_block_JGNGBp": {
+          "type": "question_answer_block",
+          "settings": {
+            "question_id": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer_id": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        }
+      },
+      "block_order": [
+        "question_answer_block_MCMLbz",
+        "question_answer_block_X4pNzk",
+        "question_answer_block_rHF33k",
+        "question_answer_block_F4Ug8r",
+        "question_answer_block_xyiFPH",
+        "question_answer_block_WwfX4w",
+        "question_answer_block_7PM9W6",
+        "question_answer_block_JGNGBp"
+      ],
+      "settings": {
+        "url_section": ""
+      }
+    },
+    "contact-banner": {
+      "type": "contact-banner-section",
+      "settings": {
+        "url_section": ""
+      }
+    },
+    "badges-scroll": {
+      "type": "badges-scroll-section",
+      "blocks": {
+        "badge_item_VYfgbe": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Gratis Versand ab 50€",
+            "desc_badge": "In 1-3 Werktagen mit DHL bei dir zu Hause",
+            "badge_img": "shopify:\/\/shop_images\/shipping.svg"
+          }
+        },
+        "badge_item_3HGDy7": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Kunde ist König",
+            "desc_badge": "Wir freuen uns auf deine Anfrage und antworten so schnell wie möglich",
+            "badge_img": "shopify:\/\/shop_images\/crow.svg"
+          }
+        },
+        "badge_item_TipC3n": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Flexibel zahlen",
+            "desc_badge": "Zahle sicher und flexibel mit Klarna, Paypal und Co",
+            "badge_img": "shopify:\/\/shop_images\/payment.svg"
+          }
+        },
+        "badge_item_dmr8e3": {
+          "type": "badge_item",
+          "settings": {
+            "title_badge": "Ganz ohne Risiko",
+            "desc_badge": "Top Bewertungen und 30 Tage Zufriedenheitsgarantie",
+            "badge_img": "shopify:\/\/shop_images\/good.svg"
+          }
+        }
+      },
+      "block_order": [
+        "badge_item_VYfgbe",
+        "badge_item_3HGDy7",
+        "badge_item_TipC3n",
+        "badge_item_dmr8e3"
+      ],
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "card-badges",
+    "about-us",
+    "contact_card_email_section_fGpT4X",
+    "faq-section",
+    "contact-banner",
+    "badges-scroll"
+  ]
+}

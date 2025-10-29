@@ -1,0 +1,229 @@
+{{ 'tabs-render-section.css' | asset_url | stylesheet_tag }}
+<tabs-render-component>
+  <div class="tab_section_container">
+    <div class="tabs_container">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+          {%- when 'tab_render' -%}
+            {% if forloop.index == 1 %}
+              <span style="display:block;" class="tab_choice_item active_tab">{{ block.settings.title_block }}</span>
+            {% else %}
+              <div class="divider"></div>
+              <span style="display:block;" class="tab_choice_item">{{ block.settings.title_block }}</span>
+            {% endif %}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {% render block %}
+        {%- when 'tab_render' -%}
+          {% if forloop.index == 1 %}
+            <div class="tab_content_container">
+              <div class="rendered_content_container">
+                {%- for collection in block.settings.list_collection_cards -%}
+                  <div
+                    class="main_content_rendered_container"
+                    {% if forloop.index > 1 %}
+                      style="display:none;"
+                    {% endif %}
+                  >
+                    <h1 class="content_title">
+                      {{ collection.title | capitalize -}}
+                    </h1>
+                    <div class="content_p">
+                      {{ collection.description -}}
+                    </div>
+                    <a
+                      class="btn_cta"
+                      href="{{ collection.url }}"
+                    >
+                      DETAILS ANSEHEN</a
+                    >
+                  </div>
+                {%- endfor %}
+              </div>
+              <div class="tab_choices_container">
+                <div class="choices">
+                  {%- for collection in block.settings.list_collection_cards -%}
+                    {% if forloop.index > 1 %}
+                      <div
+                        class="choice_card type_2"
+                        collection_name="{{ collection.title }}"
+                        collection_desc="{{ collection.description }}"
+                        collection_link="{{ collection.url }}"
+                      >
+                        <img
+                          alt="{{ collection.featured_image.alt }}"
+                          class="lazyload"
+                          data-src="{{collection.featured_image | image_url }}"
+                          width="300"
+                          height="300"
+                        >
+                        <div class="title_collection_overlay">
+                          <span>{{ collection.title }}</span>
+                        </div>
+                      </div>
+                    {% else %}
+                      <div
+                        class="choice_card active_card type_2"
+                        collection_name="{{ collection.title }}"
+                        collection_desc="{{ collection.description }}"
+                        collection_link="{{ collection.url }}"
+                      >
+                        <img
+                          alt="{{ collection.featured_image.alt }}"
+                          class="lazyload"
+                          data-src="{{collection.featured_image | image_url }}"
+                          width="300"
+                          height="300"
+                        >
+                        <div class="title_collection_overlay">
+                          <span>{{ collection.title }}</span>
+                        </div>
+                      </div>
+                    {% endif %}
+                  {%- endfor %}
+                </div>
+                <div class="toggle_scroll_container">
+                  {%- for collection in block.settings.list_collection_cards -%}
+                    {% if forloop.index > 1 %}
+                      <div class="toggle_btn" data-index="{{ forloop.index }}"></div>
+                    {% else %}
+                      <div class="toggle_btn active_toggle" data-index="{{ forloop.index }}"></div>
+                    {% endif %}
+                  {%- endfor %}
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <div class="tab_content_container" style="display:none;">
+              <div class="rendered_content_container">
+                <div class="img_overlay">
+                  {%- for collection in block.settings.list_collection_cards -%}
+                    {% if forloop.index > 1 %}{% break %}{% endif %}
+                    <img
+                      alt="{{ collection.featured_image.alt }}"
+                      class="lazyload"
+                      data-src="{{ collection.featured_image | image_url }}"
+                      height="550"
+                      width="750"
+                    >
+                  {%- endfor %}
+                </div>
+                {%- for collection in block.settings.list_collection_cards -%}
+                  <div
+                    class="main_content_rendered_container"
+                    {% if forloop.index > 1 %}
+                      style="display:none;"
+                    {% endif %}
+                  >
+                    <h1 class="content_title">
+                      {{ collection.title | capitalize -}}
+                    </h1>
+                    <div class="content_p">
+                      {{ collection.description -}}
+                    </div>
+                    <a
+                      class="btn_cta"
+                      href="{{ collection.url }}"
+                    >
+                      DETAILS ANSEHEN</a
+                    >
+                  </div>
+                {%- endfor %}
+              </div>
+              <div class="tab_choices_container">
+                <div class="choices">
+                  {%- for collection in block.settings.list_collection_cards -%}
+                    {% if forloop.index > 1 %}
+                      <div
+                        class="choice_card"
+                        img_overlay="{{ collection.featured_image | image_url }}"
+                        collection_name="{{ collection.title }}"
+                        collection_desc="{{ collection.description }}"
+                        collection_link="{{ collection.url }}"
+                      >
+                        <img
+                          alt="{{ collection.featured_image.alt }}"
+                          class="lazyload"
+                          data-src="{{collection.featured_image | image_url }}"
+                          width="300"
+                          height="300"
+                        >
+                      </div>
+                    {% else %}
+                      <div
+                        class="choice_card active_card"
+                        img_overlay="{{ collection.featured_image | image_url }}"
+                        collection_name="{{ collection.title }}"
+                        collection_desc="{{ collection.description }}"
+                        collection_link="{{ collection.url }}"
+                      >
+                        <img
+                          alt="{{ collection.featured_image.alt }}"
+                          class="lazyload"
+                          data-src="{{collection.featured_image | image_url }}"
+                          width="300"
+                          height="300"
+                        >
+                      </div>
+                    {% endif %}
+                  {%- endfor %}
+                </div>
+                <div class="toggle_scroll_container">
+                  {%- for collection in block.settings.list_collection_cards -%}
+                    {% if forloop.index > 1 %}
+                      <div class="toggle_btn" data-index="{{ forloop.index }}"></div>
+                    {% else %}
+                      <div class="toggle_btn active_toggle" data-index="{{ forloop.index }}"></div>
+                    {% endif %}
+                  {%- endfor %}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</tabs-render-component>
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta{
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+<script src="{{ 'tabs-render-section.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Tabs Render Section",
+  "settings": [],
+  "blocks": [
+    {
+      "name": "Tab Render Block",
+      "type": "tab_render",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_block",
+          "label": "Tab Title",
+          "default": "DEINE ZIELE"
+        },
+        {
+          "type": "collection_list",
+          "id": "list_collection_cards",
+          "label": "Add a collection list total under 6",
+          "limit": 6
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabs Render Section"
+    }
+  ]
+}
+{% endschema %}

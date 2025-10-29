@@ -1,0 +1,189 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "main-collection-header": {
+      "type": "main-collection-header",
+      "settings": {
+        "navigation_collections": [
+
+        ],
+        "banner_image_desktop": "shopify://shop_images/BANNER_2.png",
+        "banner_image_mobile": "shopify://shop_images/Banner_1.png",
+        "render_logos": "render",
+        "show_cards_titles": "hide"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "drawer",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "blogs-cards": {
+      "type": "blogs-cards-section",
+      "blocks": {
+        "block_block_TQ6BiQ": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "bodybuilding-muskelaufbau"
+          }
+        },
+        "block_block_rVRkBi": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "diaet-und-abnehmen"
+          }
+        },
+        "block_block_DCaPMr": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "ernaehrung-und-gesundheit"
+          }
+        },
+        "block_block_dyRY94": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "muskelaufbau"
+          }
+        },
+        "block_block_xPqxgK": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "proteine"
+          }
+        },
+        "block_block_hnrewG": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "rezepte"
+          }
+        }
+      },
+      "block_order": [
+        "block_block_TQ6BiQ",
+        "block_block_rVRkBi",
+        "block_block_DCaPMr",
+        "block_block_dyRY94",
+        "block_block_xPqxgK",
+        "block_block_hnrewG"
+      ],
+      "settings": {
+        "title_section": "PEAK BLOG",
+        "cta_btn_txt": "mehr",
+        "cta_btn_link": "shopify://blogs/bodybuilding-muskelaufbau"
+      }
+    },
+    "faqs": {
+      "type": "faqs-section",
+      "blocks": {
+        "faq_block_MBFnJJ": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_m74Vh7": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_P4AhfB": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_77zkyQ": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_DcFAJk": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_gKU6X3": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_ymYPer": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_XKqQFd": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        },
+        "faq_block_y4y3xy": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Wie gewährleistet Peak die Qualität seiner Produkte?",
+            "answer": "Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+          }
+        }
+      },
+      "block_order": [
+        "faq_block_MBFnJJ",
+        "faq_block_m74Vh7",
+        "faq_block_P4AhfB",
+        "faq_block_77zkyQ",
+        "faq_block_DcFAJk",
+        "faq_block_gKU6X3",
+        "faq_block_ymYPer",
+        "faq_block_XKqQFd",
+        "faq_block_y4y3xy"
+      ],
+      "settings": {
+        "title_section": "häufig gestellte fragen",
+        "cta_btn_txt": "Mehr anzeigen",
+        "cta_btn_link": ""
+      }
+    }
+  },
+  "order": [
+    "main-collection-header",
+    "product-grid",
+    "blogs-cards",
+    "faqs"
+  ]
+}

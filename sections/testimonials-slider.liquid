@@ -1,0 +1,78 @@
+{{ 'testimonials-slider.css' | asset_url | stylesheet_tag }}
+<testimonials-slider>
+  <div class="testimonials-slider__container page-width scroll-trigger animate--slide-in">
+    <h1 class="testimonials-slider__title">{{ section.settings.section_title }}</h1>
+    <div class="testimonials-slider__slider-container">
+      {% for block in section.blocks %}
+        <div class="testimonials-slider__rendered-content-container {% if  forloop.index == 1 %}testimonials-slider__rendered-content-container--active{% endif %}">
+          <span class="testimonials-slider__rendered-content-quote-mark">“</span>
+          <div class="testimonials-slider__rendered-content-text">
+            {{ block.settings.card_text }}
+          </div>
+          <span class="testimonials-slider__rendered-content-author">{{ block.settings.card_author }}</span>
+        </div>
+      {% endfor %}
+      <div class="testimonials-slider__cards-container swiper mySwiper">
+        <div class="testimonials-slider__cards-wrapper swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="testimonials-slider__card {% if forloop.index == 1 %} testimonials-slider__card--active {% endif %} swiper-slide">
+              {{
+                block.settings.card_image
+                | image_url: width: 960
+                | image_tag: loading: 'lazy', class: 'testimonials-slider__card-image'
+              }}
+              <div class="testimonials-slider__card-white-layer ">‎</div>
+            </div>
+          {% endfor %}
+        </div>  
+      </div>  
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>  
+      <div class="testimonials-slider__swiper-pagination swiper-pagination"></div>
+
+    </div>
+  </div>
+</testimonials-slider>
+<script src="{{ 'testimonials-slider.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Slider testimonials",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default":"das sagen unsere athleten"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slider_testimonial",
+      "name": "Slider testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "card_image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "card_text",
+          "label": "Card text"
+        },
+        {
+          "type": "text",
+          "id": "card_author",
+          "label": "Card author"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slider testimonials"
+    }
+  ]
+}
+{% endschema %}

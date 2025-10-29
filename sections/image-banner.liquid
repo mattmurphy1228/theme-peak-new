@@ -1,0 +1,87 @@
+{{ 'hero-banner-section.css' | asset_url | stylesheet_tag }}
+<hero-banner-component activate="{{ section.settings.auto_slide }}" milliseconds="{{ section.settings.milliseconds }}">  
+  <div class="hero_banner__container swiper my-swiper">
+    <div class="hero_banner__back-layer"></div>
+    <div class="hero_banner__wrapper swiper-wrapper">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'banner_block' -%}
+            <a class="hero_banner__block swiper-slide" href="{{ block.settings.banner_link }}">
+              {{
+                block.settings.desktop_banner
+                | image_url: width: 2058
+                | image_tag: loading: 'eager', class: 'hero_banner__img-desktop'
+              }}
+              {{
+                block.settings.mobile_banner
+                | image_url: width: 960
+                | image_tag: loading: 'eager', class: 'hero_banner__img-mobile'
+              }}
+              </a>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>  
+    <div class="hero__swiper-pagination swiper-pagination"></div>
+  </div>
+</hero-banner-component>
+
+<script src="{{ 'image-banner-slider.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "auto_slide",
+      "options": [
+        {
+          "value": "activate",
+          "label": "activate "
+        },
+        {
+          "value": "deactivate",
+          "label": "deactivate "
+        }
+      ],
+      "default": "activate",
+      "label": "Auto slide"
+    },
+    {
+      "type": "number",
+      "id": "milliseconds",
+      "label": "autoslide every ... ms",
+      "default": 3000
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner_block",
+      "name": "Banner Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "desktop_banner",
+          "label": "Banner Image Desktop"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_banner",
+          "label": "Banner Image Mobile"
+        },
+        {
+          "type": "url",
+          "id": "banner_link",
+          "label": "Banner link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

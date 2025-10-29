@@ -1,0 +1,48 @@
+{{ 'article-section.css' | asset_url | stylesheet_tag }}
+ <div class="article_section">
+    <div class="description_image_text">
+        <div class="textual_content">
+            <h1 class="header">{{ section.settings.title_card }}</h1>
+            <h1 class="subtitle">{{ section.settings.subtitle_card }}</h1>
+            <div class="desc">{{ section.settings.paragraph_card }}</div>
+        </div>
+        <div class="img"><img src="{{ section.settings.image_card | image_url }}" width="" height=""></div>
+    </div>
+    <div class="article">{{ article.content }}</div>
+</div>
+{% schema %}
+  {
+    "name": "Article section",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title_card",
+        "label": "Title card",
+        "default": "Entwickelt mit der Bodybuilding Legende"
+      },
+      {
+        "type": "text",
+        "id": "subtitle_card",
+        "label": "Subtitle card",
+        "default": "Thomas Scheu"
+      },
+      {
+        "type": "text",
+        "id": "paragraph_card",
+        "label": "Paragraph card",
+        "default": "Wenn es um die Gesundheit Deiner Gelenke geht, solltest Du keine Kompromisse eingehen.Deshalb haben wir in Zusammenarbeit mit der Bodybuilding-Legende Thomas Scheu die ultimative Gelenk-Formel entwickelt, die auf dem gesamten europäischen Markt ihresgleichen sucht. Thomas Scheu, der selbst im Alter von 60 Jahren noch schwerste Gewichte bewegt, ohne über Gelenkbeschwerden klagen zu können, weiß, worauf es bei der Gelenkgesundheit ankommt. Und genau dieses Wissen haben wir in Entwicklung von Gelenk Support einfließen lassen."
+      },
+      {
+        "type": "image_picker",
+        "id": "image_card",
+        "label": "Image card"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Article Section"
+      }
+    ]
+  }
+{% endschema %}

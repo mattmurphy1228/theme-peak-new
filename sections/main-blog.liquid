@@ -1,0 +1,127 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- paginate blog.articles by 9 -%}
+{{ 'main-blog-custom.css' | asset_url | stylesheet_tag }}
+<main-blog-component blog-handle="{{ blog.handle }}" section="shopify-section-{{ section.id }}">
+<div class="blogs-cards__container scroll-trigger animate--slide-in section-{{ section.id }}-padding">
+  <div class="blogs-cards__blog-banner">
+    <h1 class="blog-cards__blog-banner-title">{{ section.settings.title_section }}</h1>
+    {{
+      section.settings.section_banner
+      | image_url: width: 2560
+      | image_tag: loading: 'lazy'
+    }}
+  </div>
+
+  <div class="blogs-cards__wrapper page-width">
+    <div class="blogs-cards__filters-wrapper">
+      <h3 class="blogs-cards__filters-title">{{ 'sections.collection_template.filter_selection' | t -}}</h3>
+      <div class="blogs-cards__filters">
+        {% for block in section.blocks %}
+          <div class="blogs-cards__filter-item {% if blog.handle == block.settings.blog_id.handle %}blogs-cards__filter-item--active{% endif %}"
+               data-blog-handle="{{ block.settings.blog_id.handle }}">
+            {{ block.settings.blog_id.title }}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="blogs-cards__blog-description-card">
+      <h3 class="blog-description-card__title">{{ section.settings.description_card_title }}</h3>
+      <div class="blog-description-card__content">
+        {{ section.settings.description_card_content }}
+      </div>
+      {{
+        section.settings.description_card_img
+        | image_url: width: 1000
+        | image_tag: loading: 'lazy', class: 'blog-description-card__img'
+      }}
+    </div>
+
+    <div class="blogs-cards__cards-container">
+      <div class="blogs-cards__cards-wrapper">
+        {% for article in blog.articles %}
+          {% render 'blog-card', article: article %}
+        {% endfor %}
+      </div>
+    </div>
+
+      <div class="blogs-cards__pagination" data-pagination>
+         {%- if paginate.pages > 1 -%}
+
+        {% render 'pagination', paginate: paginate, anchor: '' %}
+        {%- endif -%}
+
+      </div>
+  </div>
+</div>
+</main-blog-component>
+<script src="{{ 'main-blog.js' | asset_url }}" defer></script>
+{%- endpaginate -%}
+
+
+{% schema %}
+{
+  "name": "t:sections.main-blog.name",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "block_block",
+      "name":"Blog block",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "blog_id",
+          "label": "Blog"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_section",
+      "default": "PEAK BLOG",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_banner",
+      "label": "Blog banner image"
+    },
+    {
+      "type": "text",
+      "id": "description_card_title",
+      "default": "Welcome to our PEAK Blog!",
+      "label": "Blog description card title"
+    },
+    {
+      "type": "richtext",
+      "id": "description_card_content",
+      "label": "Blog description card title"
+    },
+    {
+      "type": "image_picker",
+      "id": "description_card_img",
+      "label": "Blog description card image"
+    }
+  ]
+}
+{% endschema %}

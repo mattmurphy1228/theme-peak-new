@@ -1,0 +1,44 @@
+{% comment %}
+  Renders custmer account banner (filtering and sorting)
+
+  Accepts:
+  
+
+  Usage:
+  {% render 'customer-account-banner'%}
+{% endcomment %} 
+{% if request.page_type == 'customers/account/profile' %}
+    {% assign current_tab = 'profile' %}
+  {% elsif request.page_type == 'customers/addresses' %}
+    {% assign current_tab = 'addresses' %}
+  {% elsif request.page_type == 'customers/account' %}
+    {% assign current_tab = 'orders' %}
+  {% endif %}
+
+{% style %}
+@media screen and (min-width: 960px) {
+    .customer-account-banner__navigation-tabs-wrapper{
+        max-width: {{ settings.page_width }}px;
+        padding: 0 20px;
+    }
+}
+{% endstyle %}
+{{ 'customer-account-banner.css' | asset_url | stylesheet_tag }}
+<div class="customer-account-banner__wrapper">
+    <div class="customer-account-banner__header">
+        <span class="customer-account-banner-user">{{ 'customer.greeting' | t: name: customer.first_name }} !</span>
+        <img width="" height="" class="customer-account-banner__img" src="https://cdn.shopify.com/s/files/1/0812/6002/0047/files/BANNER_4.png?v=1726723889" alt="customer-account-banner">    
+    </div>
+    <div class="customer-account-banner__navigation-tabs-wrapper">
+        <div class="customer-account-banner__navigation-tabs">
+            <h3 class="customer-account-banner__navigation-tabs-title">{{ 'customer.customer_account' | t}}</h3>
+            <span class="customer-points"><span class="pre-text">{{ 'customer.account.your_points' | t }}: </span> <span class="points">1400</span></span>
+            <div class="navigation-tabs">
+                <a class="navigation-tab {% if current_tab == 'orders' %}navigation-tab--active{% endif %}" href="{{ routes.account_url }}">{{ 'customer.orders.title' | t }}</a>
+                <a class="navigation-tab {% if current_tab == 'addresses' %}navigation-tab--active{% endif %}" href="{{ routes.account_addresses_url }}">{{ 'customer.addresses.title' | t }}</a>
+                <a class="navigation-tab {% if current_tab == 'profile' %}navigation-tab--active{% endif %}" href="{{ routes.account_url }}">{{ 'customer.account.profile' | t }}</a>
+                <a class="navigation-tab"  href="{{ routes.account_logout_url }}">{{ 'customer.log_out' | t }}</a>
+            </div>
+        </div>
+    </div>
+</div>

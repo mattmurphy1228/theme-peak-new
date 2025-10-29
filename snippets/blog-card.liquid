@@ -1,0 +1,26 @@
+{% comment %}
+  Renders blog Card
+
+  Accepts:
+  - article: {Object} Article 
+  Usage:
+  {% render 'blog-card',
+    article: article
+  %}
+{% endcomment %}
+{{ 'blog-card.css' | asset_url | stylesheet_tag }}
+<a class="blog-card__container {{ class }}" href="{{ article.url }}" data-post-id="{{ article.id }}" data-tags="{{ article.tags | join: ',' }}">  
+    {% if article.image %}
+      {{
+        article.image
+        | image_url
+        | image_url: width: 700
+        | image_tag: loading: 'lazy', class: 'blog-card__img'
+      }}
+    {% endif %}
+    <div class="blog-card__info"> 
+        <span class="blog-card__date">{{ article.published_at | date: "%B %d, %Y" }}</span>
+        <h1 class="blog-card__title">{{ article.title }}</h1>
+        <span class="blog-card__link" >{{ 'blogs.article.read_more' | t }}</span>
+    </div>           
+  </a>

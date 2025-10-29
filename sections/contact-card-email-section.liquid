@@ -1,0 +1,69 @@
+{{ "contact-card-email-section.css" | asset_url | stylesheet_tag }}
+<div class="collection_banner_section">
+    <div class="wrapper">
+      <div class="overlay_gradient"></div>
+      <div class="overlay_full_color"></div>
+      <div class="textual_content">
+          <h1 class="title_section"> {{ section.settings.cta_card_title }}</h1>
+          <div class="text_content">
+            {{ section.settings.cta_card_paragraph }}
+          </div>
+          <div class="cta_container">
+            <div
+                class="btn_cta white"
+              >
+                <input
+                    type="text" 
+                    name=""
+                    id="email"
+                    placeholder="deine e-mail"
+                /></div
+              >
+                <a
+                    class="btn_cta"
+                  >
+                    anmelden</a
+                  >
+        </div>
+    
+      </div>
+  
+          <img class="overlay_img" alt="Collection background Image" src="{{ section.settings.cta_card_image | image_url }}" width="" height="">
+    </div> 
+   
+</div>
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta{
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+{% schema %}
+  {
+    "name": "Card Email Section",
+    "tag": "section",
+    "settings": [
+        {
+          "type": "image_picker",
+          "id": "cta_card_image",
+          "label": "CTA Image banner"
+        },
+        {
+          "type": "text",
+          "id": "cta_card_title",
+          "label": "CTA Card title",
+          "default": "bleibe auf dem laufenden"
+        },
+        {
+          "type": "text",
+          "id": "cta_card_paragraph",
+          "label": "CTA Card paragraph",
+          "default": "Newsletter-Text und Hinweis auf Whatsapp in einem sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum"
+        }
+      ],
+    "presets": [
+      {
+        "name": "Contact Card Email Section" 
+      }
+    ]
+  }
+{% endschema %}

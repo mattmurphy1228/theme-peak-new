@@ -1,0 +1,10 @@
+{%- liquid
+  if cart == empty
+    render 'icon-cart-empty'
+  else
+  endif
+-%}
+{%- if cart != empty -%}
+    <h5>{{ cart.item_count }}</h5>
+    {% render 'icon-cart' %}
+{%- endif -%}

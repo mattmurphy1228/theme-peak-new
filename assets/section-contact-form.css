@@ -1,0 +1,89 @@
+.contact img {
+  max-width: 100%;
+}
+
+.contact .form__message {
+  align-items: flex-start;
+}
+.field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field label {
+  color: var(--Black, #212121);
+  font-family: Kanit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 170%; /* 27.2px */
+}
+.field input {
+  width: 100%;
+  height: 54px;
+  padding: 9px var(--font-size-xsmall-text, 12px);
+  border-radius: 5px;
+  border: 1px solid var(--Grey, #B1B1B1);
+  background: var(--White, #FFF);
+  color: var(--Dark-grey, #7B7B7B);
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+}
+.field textarea{
+  width: 100%;
+  height: 200px;
+  padding: 9px var(--font-size-xsmall-text, 12px);
+  border-radius: 5px;
+  border: 1px solid var(--Grey, #B1B1B1);
+  background: var(--White, #FFF);
+  color: var(--Dark-grey, #7B7B7B);
+  /* 1920/Paragraph */
+  font-family: Kanit;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 27.2px */
+}
+.contact .icon-success {
+  margin-top: 0.2rem;
+}
+
+.contact .field {
+  margin-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  .contact .field {
+    margin-bottom: 2rem;
+  }
+}
+
+.contact__button {
+  margin-top: 3rem;
+  background-color: #212121;
+  color: #fff;
+  padding: 15px 38px;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .contact__button {
+    margin-top: 4rem;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .contact__fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 2rem;
+  }
+}

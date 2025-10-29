@@ -1,0 +1,74 @@
+{{ 'blog-section.css' | asset_url | stylesheet_tag }}
+
+{% paginate blogs.news.articles by 9 %}
+  <blog-component>
+    {% assign blog_posts = blogs.news.articles %}
+    <script type="application/json" id="articles">
+      [
+        {% for post in blog_posts %}
+          {
+            "post": {{ post |  json }}
+          }{% if forloop.last %}{% else %},{% endif %}
+        {% endfor %}
+      ]
+    </script>
+    <div class="blog_section_container">
+      <div class="filter_container">
+        <h1 class="blogs_list_title">{{ section.settings.title_section }}</h1>
+        <div class="filter_tab_container"></div>
+      </div>
+      <div class="blog_description">
+        <h2 class="blog_description_title">{{ section.settings.blog_card_title }}</h2>
+        <div class="blog_description_paragraph">{{ section.settings.blog_card_paragraph }}</div>
+      </div>
+      <div class="blogs_list">
+        {% for post in blog_posts %}
+          <div class="blog_card" data-post-id="{{ post.id }}">
+            <div class="blog_image"><img src="{{ post.image.src |  image_url }}" width="" height=""></div>
+            <a class="blog_title">{{ post.title }}</a>
+            <a class="more" href="{{ post.url }}">{{ 'blogs.article.read_more' | t}}</a>
+          </div>
+        {% endfor %}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <div class="pagination_container">
+          <a class="paginate_button" href="{{ paginate.previous.url }}"><span> &lt; </span></a>
+          <span class="page_number">{{ paginate.current_page }}</span>
+          <a class="paginate_button" href="{{ paginate.next.url }}"><span> &gt; </span></a>
+        </div>
+      {%- endif -%}
+    </div>
+  </blog-component>
+{% endpaginate %}
+{% style %}
+  #shopify-section-{{ section.id }} .btn_cta, #shopify-section-{{ section.id }} .tab_filter_item {
+    border-radius: {{ settings.buttons_radius }}px !important;
+  }
+{% endstyle %}
+<script src="{{ 'blog-section.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Blog Section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "blog_card_title",
+      "label": "Blog card title",
+      "default": "Herzlich willkommen auf unserem PEAK-Blog!"
+    },
+    {
+      "type": "text",
+      "id": "blog_card_paragraph",
+      "label": "Blog card paragraph",
+      "default": "Links kannst Du zwischen den sieben Kategorien Supplements, Ernährung & Gesundheit, Diät & Abnehmen, Bodybuilding & Muskelaufbau, Training, Rezepte sowie Verschiedenes wählen.<br><br>Finde so interessante Beiträge, Praxis-Tipps und hilfreiche Informationen.Viel Spaß beim Stöbern!"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+{{ 'blogs-cards-section.css' | asset_url | stylesheet_tag }}
+<blog-component>
+<div class="blogs-cards__container scroll-trigger animate--slide-in">
+  <div class="blogs-cards__wrapper page-width  ">
+    <h1 class="blogs-cards__title">{{ section.settings.title_section }}</h1>
+    <div class="blogs-cards__filters">
+      {% for block in section.blocks %}
+        <div class="blogs-cards__filter-item {% if forloop.index == 1 %}blogs-cards__filter-item--active{% endif %}">{{ block.settings.blog_id.title }}</div>
+      {% endfor %}
+    </div>
+    <div class="blogs-cards__cards-container">
+      {% for block in section.blocks %}
+        <div class="blogs-cards__cards-wrapper {% if forloop.index == 1 %}blogs-cards__cards-wrapper--active{% endif %}">
+          {% for article in block.settings.blog_id.articles %}
+            {% if forloop.index <= 3 %}
+              {% render 'blog-card', article: article, class: '' %}
+            {% else %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <a class="blogs-cards__more-btn" href="{{ section.settings.cta_btn_link }}">{{ section.settings.cta_btn_txt }}</a>
+  </div>
+</div>
+</blog-component>
+<script src="{{ 'blog-cards.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Blog cards section",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "block_block",
+      "name":"Blog block",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "blog_id",
+          "label": "Blog"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_section",
+      "default": "PEAK BLOG",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "cta_btn_txt",
+      "label": "Cta button text",
+      "default":"mehr"
+    },
+    {
+      "type": "url",
+      "id": "cta_btn_link",
+      "label": "Cta button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog cards section"
+    }
+  ]
+}
+{% endschema %}

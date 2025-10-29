@@ -1,0 +1,69 @@
+{{ 'info-content-card-section.css' | asset_url | stylesheet_tag }}
+<div class="info-content-card__container page-width scroll-trigger animate--slide-in">
+  <div class="info-content-card__wrapper">
+    <div class="info-content-card__content">
+      <h2 class="info-content-card__title">{{ section.settings.section_title }}</h2>
+      <div class="info-content-card__text">
+        {{ section.settings.section_description }}
+      </div>
+      <a href="{{ section.settings.section_cta_url }}" class="info-content-card__link">
+        {{- section.settings.section_url_title -}}
+      </a>
+    </div>
+    {{
+      section.settings.section_image_desktop
+      | image_url: width: 2040
+      | image_tag: loading: 'lazy', class: 'info-content-card__image--desktop'
+    }}
+    {{
+      section.settings.section_image_mobile
+      | image_url: width: 960
+      | image_tag: loading: 'lazy', class: 'info-content-card__image--mobile'
+    }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Info content card",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title",
+      "default": "PEAK Elite Club"
+    },
+    {
+      "type": "richtext",
+      "id": "section_description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "section_url_title",
+      "label": "CTA button text",
+      "default": "Mehr Erfanren"
+    },
+    {
+      "type": "url",
+      "id": "section_cta_url",
+      "label": "CTA button url"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image_desktop",
+      "label": "Image desktop"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image_mobile",
+      "label": "Image mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Info content card"
+    }
+  ]
+}
+{% endschema %}

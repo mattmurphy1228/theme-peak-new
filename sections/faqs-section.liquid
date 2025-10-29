@@ -1,0 +1,109 @@
+{{ 'faqs-section.css' | asset_url | stylesheet_tag }}
+<faqs-component>
+  <div class="faqs__container scroll-trigger animate--slide-in">
+    <div class="faqs__wrapper page-width">
+      <div class="faqs__header">
+        <h1 class="faqs__title">{{ section.settings.title_section }}</h1>
+        <a class="faqs__link--desktop" href="{{ section.settings.cta_btn_link }}">{{ section.settings.cta_btn_txt }}</a>
+      </div>
+      <div class="faqs__list">
+        {% if collection.metafields.custom.faq_list %}
+          {% for faq in collection.metafields.custom.faq_list.value %}
+            <div class="faq__item">
+                <div class="faq__item-header">
+                  <span class="faq__item-question">{{ faq.question }}</span>
+                  <svg
+                    class="icon-arrow"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="16"
+                    viewBox="0 0 18 16"
+                    fill="none"
+                  >
+                    <path d="M1.33398 4.50008L9.00065 11.8334L16.6673 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="faq__item-answer">
+                  {{ faq.answer }}
+                </div>
+              </div>
+        {%  endfor %}
+          {% else %}
+          {% for block in section.blocks %}
+            <div class="faq__item">
+                <div class="faq__item-header">
+                  <span class="faq__item-question">{{ block.settings.question }}</span>
+                  <svg
+                    class="icon-arrow"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="16"
+                    viewBox="0 0 18 16"
+                    fill="none"
+                  >
+                    <path d="M1.33398 4.50008L9.00065 11.8334L16.6673 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="faq__item-answer">
+                  {{ block.settings.answer }}
+                </div>
+              </div>
+        {%  endfor %}
+        {% endif %}
+      
+      </div>
+      <a class="faqs__link--mobile" href="{{ section.settings.cta_btn_link }}">{{ section.settings.cta_btn_txt }}</a>
+    </div>
+  </div>
+</faqs-component>
+<script src="{{ 'faqs.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Faqs section",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "faq_block",
+      "name":"FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default":"Wie gewährleistet Peak die Qualität seiner Produkte?"
+        },
+        {
+          "type": "text",
+          "id": "answer",
+          "label": "Answer",
+          "default": "  Nulla lectus lectus, suscipit at posuere sit amet, imperdiet sit amet sapien. Donec ornare odio justo, ac efficitur enim fermen. Nam enim ligula,"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "title_section",
+      "default": "häufig gestellte fragen",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "cta_btn_txt",
+      "label": "Cta button text",
+      "default":"Mehr anzeigen"
+    },
+    {
+      "type": "url",
+      "id": "cta_btn_link",
+      "label": "Cta button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Faqs section"
+    }
+  ]
+}
+{% endschema %}

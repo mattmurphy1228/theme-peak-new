@@ -1,0 +1,104 @@
+{{ 'annoncement-bar-section.css' | asset_url | stylesheet_tag: preload: true }}
+<annoncement-component>
+  <section class="top_bar">
+    <div class="top_bar_wrapper">
+      <div class="reviews_container">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'annoncement_review' -%}
+              <div class="stars_container">
+                {% for i in (1..block.settings.number_stars) %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="13" viewBox="0 0 12 13" fill="none">
+                    <path d="M5.35626 0.452223L3.89159 3.55496L0.614589 4.05412C0.0269265 4.14317 -0.208587 4.90011 0.21758 5.33365L2.58842 7.74741L2.02767 11.1571C1.92674 11.7735 2.54804 12.2351 3.06842 11.9469L6 10.3369L8.93158 11.9469C9.45196 12.2328 10.0733 11.7735 9.97233 11.1571L9.41158 7.74741L11.7824 5.33365C12.2086 4.90011 11.9731 4.14317 11.3854 4.05412L8.10841 3.55496L6.64374 0.452223C6.38131 -0.100834 5.62094 -0.107864 5.35626 0.452223Z" fill="black"/>
+                  </svg>
+                {% endfor %}
+              </div>
+              <h5 class="reviews_txt">{{ block.settings.review_txt }}</h5>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+      <div class="annoncement_container">
+        <div class="annoncement_container_wrapper">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'annoncement_item' -%}
+                <span class="anoncement_item">{{ block.settings.title_annoncement }}</span>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      <div class="languages_container">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'language_item' -%}
+              <a class="lang_link"
+                ><img alt="flag" src="{{ block.settings.flag_id | image_url }}" width="20" height="20"
+              ></a>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</annoncement-component>
+<script src="{{ 'announcement-bar.js' | asset_url}}" defer></script>
+
+{% schema %}
+{
+  "name": "Annoncement Bar Section",
+  "settings": [],
+  "blocks": [
+    {
+      "name": "Annoncement Review Block",
+      "type": "annoncement_review",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "review_txt",
+          "label": "Review Text",
+          "default": "4,8 Basierend auf 3122 Bewertungen"
+        },
+        {
+          "type": "range",
+          "id": "number_stars",
+          "label": "Number of Stars",
+          "default": 5,
+          "min": 1,
+          "max": 5,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "name": "Annoncement Item Block",
+      "type": "annoncement_item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title_annoncement",
+          "label": "Annoncement Text",
+          "default": "Kostenloser Versand ab 50€"
+        }
+      ]
+    },
+    {
+      "name": "Language Item Block",
+      "type": "language_item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "flag_id",
+          "label": "Language image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Annoncement Bar Section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,313 @@
+{{ 'product-descriptions-tabs.css' | asset_url | stylesheet_tag }}
+<style>
+  table.table tr:nth-child(even) {
+    background-color: #f2f2f2; /* Light gray background */
+  }
+
+  table.table td:nth-child(2),
+  table.table th:nth-child(2) {
+    text-align: right; /* Align the second column to the right */
+  }
+</style>
+
+<div class="tabs_description_container page-width scroll-trigger animate--slide-in">
+  <div class="description_desktop">
+    <div class="tabs_container">
+      {%- if product.metafields.custom.beschreibung -%}
+        <span class="tab_choice_item" data-tab="beschreibung">BESCHREIBUNG</span>
+        <div class="divider"></div>
+      {% endif %}
+      {%- if product.metafields.custom.tab_zusatzinformationen -%}
+        <span class="tab_choice_item" data-tab="zusatzinformationen">ZUSATZINFORMATIONEN</span>
+        <div class="divider"></div>
+      {% endif %}
+      {%- if product.metafields.custom.einahme -%}
+        <span class="tab_choice_item" data-tab="einahme">EINNAHME</span>
+        <div class="divider"></div>
+      {% endif %}
+      <span class="tab_choice_item" data-tab="zutaten_naehrwerte">ZUTATEN & NÄHRWERTE</span>
+      <div class="divider"></div>
+      {%- if product.metafields.custom.prufberichte_analysen -%}
+        <span class="tab_choice_item" data-tab="prufberichte_analysen">PRÜFBERICHTE</span>
+      {% endif %}
+    </div>
+
+    <div class="description" data-content="beschreibung" style="display: none;">
+      {%- if product.metafields.custom.beschreibung -%}
+        <h1 class="product-description__title">
+          {{ 'products.product.special_features' | t }}
+          <span>{{ product.title }}</span>?
+        </h1>
+
+        {{ product.metafields.custom.beschreibung.value }}
+      {% endif %}
+    </div>
+
+    <div class="description" data-content="zusatzinformationen" style="display: none;">
+      {%- if product.metafields.custom.tab_zusatzinformationen -%}
+        {% assign grouped_entries = '' %}
+        {%- for entry in product.metafields.custom.tab_zusatzinformationen.value -%}
+          {% assign entry_name = entry.name | default: entry.eigenschaft_name %}
+          {% assign entry_value = entry.auspragung %}
+          {% assign existing_entries = grouped_entries | split: '|' %}
+          {% assign key_found = false %}
+          {% for item in existing_entries %}
+            {% assign item_parts = item | split: ':' %}
+            {% if item_parts[0] == entry_name %}
+              {% assign key_found = true %}
+              {% assign updated_value = item_parts[1] | append: ', ' | append: entry_value %}
+              {% assign grouped_entries = grouped_entries
+                | replace: item, entry_name
+                | append: ':'
+                | append: updated_value
+              %}
+            {% endif %}
+          {% endfor %}
+          {% unless key_found %}
+            {% if grouped_entries != '' %}
+              {% assign grouped_entries = grouped_entries | append: '|' %}
+            {% endif %}
+            {% assign grouped_entries = grouped_entries | append: entry_name | append: ':' | append: entry_value %}
+          {% endunless %}
+        {% endfor %}
+        {% assign grouped_entries = grouped_entries | split: '|' %}
+        <table style="width:100%;">
+          <tbody>
+            {% for entry in grouped_entries %}
+              {% assign pair = entry | split: ':' %}
+              <tr>
+                <th>{{ pair[0] }}</th>
+                <td>{{ pair[1] }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {%- endif -%}
+    </div>
+
+    <div class="description" data-content="einahme" style="display: none;">
+      {%- if product.metafields.custom.einahme -%}
+        {{ product.metafields.custom.einahme.value }}
+      {% endif %}
+    </div>
+
+    <div
+      class="description zutaten-naehrwerte__description-wrapper"
+      data-content="zutaten_naehrwerte"
+      style="display: none;"
+    >
+      <div class="zutaten-naehrwerte__description-container">
+        <div class="zutaten-naehrwerte__description">
+          <span class="zutaten-naehrwerte__title js-zutaten-title">zutaten</span>
+          <div class="zutaten__description js-zutaten"></div>
+        </div>
+        <div class="zutaten-naehrwerte__table">
+          <select class="form-select js-nährwerte-select"></select>
+
+          <table class="table js-nährwerte-table"></table>
+
+          <p class="js-nährwerte-foot-note"></p>
+
+          <select class="form-select js-inhaltsstoffe-select"></select>
+
+          <table class="table js-inhaltsstoffe-table"></table>
+
+          <p class="js-inhaltsstoffe-foot-note"></p>
+
+          <table class="table js-aminosäurenprofil-table"></table>
+
+          <p>
+            <span class="js-aminosäurenprofil-foot-note"></span>
+            <strong>Die Angaben sind Mittelwerte und unterliegen den produktüblichen Schwankungen.</strong>
+            <strong>Dieses Produkt wird gemäß GMP / HACCP-Konzept gefertigt.</strong>
+          </p>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="description" data-content="prufberichte_analysen" style="display: none;">
+      {%- if product.metafields.custom.prufberichte_analysen -%}
+        {{ product.metafields.custom.prufberichte_analysen.value }}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="description_mobile">
+    {%- if product.metafields.custom.beschreibung -%}
+      <div class="dropdown_tab">
+        <div class="tab_title_container">
+          <span class="title_txt" style="display:block;">BESCHREIBUNG</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16" viewBox="0 0 18 16" fill="none">
+            <g id=".icon">
+              <path id="angle--up" d="M1.3335 4.50008L9.00016 11.8334L16.6668 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="description_text">
+          <h1 class="product-description__title">
+            {{ 'products.product.special_features' | t }}
+            <span>{{ product.title }}</span>?
+          </h1>
+
+          {{ product.metafields.custom.beschreibung.value }}
+        </div>
+      </div>
+    {% endif %}
+    {%- if product.metafields.custom.tab_zusatzinformationen -%}
+      <div class="dropdown_tab">
+        <div class="tab_title_container">
+          <span class="title_txt" style="display:block;">ZUSATZINFORMATIONEN</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16" viewBox="0 0 18 16" fill="none">
+            <g id=".icon">
+              <path id="angle--up" d="M1.3335 4.50008L9.00016 11.8334L16.6668 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="description_text">
+          {%- if product.metafields.custom.tab_zusatzinformationen -%}
+            {% assign grouped_entries = '' %}
+            {%- for entry in product.metafields.custom.tab_zusatzinformationen.value -%}
+              {% assign entry_name = entry.name | default: entry.eigenschaft_name %}
+              {% assign entry_value = entry.auspragung %}
+              {% assign existing_entries = grouped_entries | split: '|' %}
+              {% assign key_found = false %}
+              {% for item in existing_entries %}
+                {% assign item_parts = item | split: ':' %}
+                {% if item_parts[0] == entry_name %}
+                  {% assign key_found = true %}
+                  {% assign updated_value = item_parts[1] | append: ', ' | append: entry_value %}
+                  {% assign grouped_entries = grouped_entries
+                    | replace: item, entry_name
+                    | append: ':'
+                    | append: updated_value
+                  %}
+                {% endif %}
+              {% endfor %}
+              {% unless key_found %}
+                {% if grouped_entries != '' %}
+                  {% assign grouped_entries = grouped_entries | append: '|' %}
+                {% endif %}
+                {% assign grouped_entries = grouped_entries | append: entry_name | append: ':' | append: entry_value %}
+              {% endunless %}
+            {% endfor %}
+            {% assign grouped_entries = grouped_entries | split: '|' %}
+            <table style="width:100%;">
+              <tbody>
+                {% for entry in grouped_entries %}
+                  {% assign pair = entry | split: ':' %}
+                  <tr>
+                    <th>{{ pair[0] }}</th>
+                    <td>{{ pair[1] }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {%- endif -%}
+        </div>
+      </div>
+    {% endif %}
+    {%- if product.metafields.custom.einahme -%}
+      <div class="dropdown_tab">
+        <div class="tab_title_container">
+          <span class="title_txt" style="display:block;">EINNAHME</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16" viewBox="0 0 18 16" fill="none">
+            <g id=".icon">
+              <path id="angle--up" d="M1.3335 4.50008L9.00016 11.8334L16.6668 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="description_text">
+          {{ product.metafields.custom.einahme.value }}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="dropdown_tab">
+      <div class="tab_title_container">
+        <span class="title_txt" style="display:block;">ZUTATEN & NÄHRWERTE</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16" viewBox="0 0 18 16" fill="none">
+          <g id=".icon">
+            <path id="angle--up" d="M1.3335 4.50008L9.00016 11.8334L16.6668 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="description_text zutaten-naehrwerte__description-wrapper">
+        <div class="zutaten-naehrwerte__description-container">
+          <div class="zutaten-naehrwerte__description">
+            <span class="zutaten-naehrwerte__title js-zutaten-title">zutaten</span>
+            <div class="zutaten__description js-zutaten"></div>
+          </div>
+          <div class="zutaten-naehrwerte__table">
+            <select class="form-select js-nährwerte-select"></select>
+
+            <table class="table js-nährwerte-table"></table>
+
+            <p class="js-nährwerte-foot-note"></p>
+
+            <select class="form-select js-inhaltsstoffe-select"></select>
+
+            <table class="table js-inhaltsstoffe-table"></table>
+
+            <p class="js-inhaltsstoffe-foot-note"></p>
+
+            <table class="table js-aminosäurenprofil-table"></table>
+
+            <p>
+              <span class="js-aminosäurenprofil-foot-note"></span>
+              <strong>Die Angaben sind Mittelwerte und unterliegen den produktüblichen Schwankungen.</strong>
+              <strong>Dieses Produkt wird gemäß GMP / HACCP-Konzept gefertigt.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- if product.metafields.custom.prufberichte_analysen -%}
+      <div class="dropdown_tab">
+        <div class="tab_title_container">
+          <span class="title_txt" style="display:block;">PRÜFBERICHTE</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="16" viewBox="0 0 18 16" fill="none">
+            <g id=".icon">
+              <path id="angle--up" d="M1.3335 4.50008L9.00016 11.8334L16.6668 4.16674" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="description_text">
+          {{ product.metafields.custom.prufberichte_analysen.value }}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script id="variant-metafields" type="application/json">
+  {
+    {% for variant in product.variants %}
+      "{{ variant.id }}": {
+      "naehrwerte": {
+        "col1": {{ variant.metafields.custom["n_hrwerte_spalte_1"].value | json }},
+        "col2": {{ variant.metafields.custom["n_hrwerte_spalte_2"].value | json }},
+        "col3": {{ variant.metafields.custom["n_hrwerte_spalte_3"].value | json }},
+        "col4": {{ variant.metafields.custom["n_hrwerte_spalte_4"].value | json }},
+        "col5": {{ variant.metafields.custom["n_hrwerte_spalte_5"].value | json }}
+      },
+      "inhaltsstoffe": {
+        "col1": {{ variant.metafields.custom["inhaltsstoffe_spalte_1"].value | json }},
+        "col2": {{ variant.metafields.custom["inhaltsstoffe_spalte_2"].value | json }},
+        "col3": {{ variant.metafields.custom["inhaltsstoffe_spalte_3"].value | json }},
+        "col4": {{ variant.metafields.custom["inhaltsstoffe_spalte_4"].value | json }},
+        "col5": {{ variant.metafields.custom["inhaltsstoffe_spalte_5"].value | json }}
+      },
+      "aminosaeurenprofil": {
+        "col1": {{ variant.metafields.custom["aminos_uren_spalte_1"].value | json }},
+        "col2": {{ variant.metafields.custom["aminos_uren_spalte_2"].value | json }}
+      },
+      "naehrwerteFootNote": {{ variant.metafields.custom["n_hrwerte_fu_note"].value | json }},
+      "inhaltsstoffeFootNote": {{ variant.metafields.custom["inhaltsstoffe_fu_note"].value | json }},
+      "aminosaeurenprofilFootNote": {{ variant.metafields.custom["aminos_ren_fu_note"].value | json }},
+      "zutaten": {{ variant.metafields.custom.zutaten1.value | json }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  }
+</script>

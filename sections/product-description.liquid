@@ -1,0 +1,12 @@
+{{ 'product-description.css' | asset_url | stylesheet_tag }} 
+<div class="product-description__container scroll-trigger animate--slide-in">
+    <div class="product-description__wrapper page-width"> 
+        <div class="prodcut-description__badges">
+            {%- for certification in product.metafields.custom.product_certifications.value -%}
+                <div class="product-description__badge">
+                    {{ certification.icon | image_url: width: 300 | image_tag }}
+                </div>
+            {% endfor %}
+        </div>      
+    </div> 
+</div>

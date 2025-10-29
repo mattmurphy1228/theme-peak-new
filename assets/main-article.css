@@ -1,0 +1,136 @@
+.main-article {
+  padding-block: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.article-title {
+  color: var(--Black, #212121);
+  font-family: Kanit, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 26px */
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.artcile-meta__reading-time {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.artcile-meta__date {
+  color: var(--Dark-grey, #7b7b7b);
+
+  /* 320/Paragraph */
+  font-family: Kanit, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.article-content {
+  margin-top: 14px;
+  color: var(--Black, #212121);
+
+  /* 320/Paragraph */
+  font-family: Kanit, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+}
+
+.blog-title {
+  color: var(--Solid-gold, #e6c475);
+  text-align: center;
+
+  /* 320/H3 */
+  font-family: Kanit, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 18.2px */
+  text-transform: uppercase;
+}
+
+@media screen and (min-width: 1024px) {
+  .main-article {
+    padding-block: 48px;
+  }
+
+  .article-title {
+    color: var(--Black, #212121);
+    font-family: Kanit, sans-serif;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 46.8px */
+    text-transform: uppercase;
+    margin-top: 24px;
+  }
+
+  .artcile-meta__reading-time {
+    color: var(--Black, #212121);
+    font-family: Kanit, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+  }
+
+  .artcile-meta__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .artcile-meta__date {
+    color: var(--Dark-grey, #7b7b7b);
+
+    /* 1920/Paragraph */
+    font-family: Kanit, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+  }
+
+  .article-meta {
+    gap: 24px;
+    justify-content: flex-start;
+    margin-top: 24px;
+  }
+
+  .article-content {
+    color: var(--Black, #212121);
+    font-family: Kanit, sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+    margin-top: 24px;
+  }
+
+  .blog-title {
+    color: var(--Solid-gold, #e6c475);
+    text-align: center;
+
+    /* 1920/H3 */
+    font-family: Kanit, sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 26px */
+    text-transform: uppercase;
+  }
+}

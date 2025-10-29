@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-login",
+      "settings": {
+        "register_card_title": "vorteile einer Registrierung",
+        "register_card_paragraph": "<ul><li>Schnelles einkaufen<\/li><li>Speichere Deine Daten und Einstellungen<\/li><li>Bestellübersicht und Versandinformationen<\/li><li>Verwalte Dein Newsletter-Abonnement\u2028<\/li><\/ul>",
+        "login_page_banner": "shopify:\/\/shop_images\/BANNER_3.png",
+        "register_privacy": "<p>Ich habe die <a href=\"https:\/\/www.peak.ag\/widgets\/cms\/84f052aaf97143ffa1bc3f76cf95e8ca\" target=\"_blank\" title=\"https:\/\/www.peak.ag\/widgets\/cms\/84f052aaf97143ffa1bc3f76cf95e8ca\">Datenschutzbestimmungen <\/a>zur Kenntnis genommen und die AGB gelesen und bin mit ihnen einverstanden.<\/p>",
+        "enable_shop_login_button": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

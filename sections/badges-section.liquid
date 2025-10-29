@@ -1,0 +1,52 @@
+{{ 'badges-section.css' | asset_url | stylesheet_tag }}
+<div class="badges__container  scroll-trigger animate--slide-in">
+  <div class="badges__wrapper page-width">
+    {% for block in section.blocks %}
+      <div class="badges__badge-card">
+        {{
+          block.settings.badge_image
+          | image_url: width: 100
+          | image_tag: loading: 'lazy', class: 'badges__badge-card-image'
+        }}
+        <h3 class="badges__badge-card-title">{{ block.settings.badge_title }}</h3>
+        <h5 class="badges__badge-card-subtitle">{{ block.settings.badge_subtitle }}</h5>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Badges",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "badge_card",
+      "name": "Badge card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "badge_image",
+          "label": "Badge image"
+        },
+        {
+          "type": "text",
+          "id": "badge_title",
+          "label": "Badge title",
+          "default": "Gratis Versand"
+        },
+        {
+          "type": "text",
+          "id": "badge_subtitle",
+          "label": "Badge subtitle",
+          "default": "In 1-3 Werktagen mit DHL bei dir zu Hause"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Badges"
+    }
+  ]
+}
+{% endschema %}

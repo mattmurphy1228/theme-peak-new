@@ -1,0 +1,227 @@
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "banner_block_9YHGMC": {
+          "type": "banner_block",
+          "settings": {
+            "desktop_banner": "shopify:\/\/shop_images\/Shop_Banner_Pre_Fight_2024_1920.webp",
+            "mobile_banner": "shopify:\/\/shop_images\/Shop_Banner_Pre_Fight_2024_600.jpg",
+            "banner_link": ""
+          }
+        },
+        "banner_block_FB4Nmn": {
+          "type": "banner_block",
+          "settings": {
+            "desktop_banner": "shopify:\/\/shop_images\/Shop_Banner_HIGHWHEY_1920.webp",
+            "mobile_banner": "shopify:\/\/shop_images\/Shop_Banner_HIGHWHEY_600.jpg",
+            "banner_link": ""
+          }
+        },
+        "banner_block_TrY33T": {
+          "type": "banner_block",
+          "settings": {
+            "desktop_banner": "shopify:\/\/shop_images\/shop_banner_Beauty_Allrounder_2024_1920.webp",
+            "mobile_banner": "shopify:\/\/shop_images\/shop_banner_Beauty-Allrounder_2024_600.jpg",
+            "banner_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_block_9YHGMC",
+        "banner_block_FB4Nmn",
+        "banner_block_TrY33T"
+      ],
+      "settings": {
+        "auto_slide": "activate",
+        "milliseconds": 3000
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "section_title": "SALE",
+        "cta_text": "mehr anzeigen",
+        "title_header_type": "h1",
+        "id_collection": "peak-performance",
+        "max_products": 60,
+        "product_view_desktop": 4,
+        "product_view_mobile": 2
+      }
+    },
+    "collections-tabs-navigation": {
+      "type": "collections-tabs-navigation-section",
+      "blocks": {
+        "navigation_tab_P4zBci": {
+          "type": "navigation_tab",
+          "settings": {
+            "title_tab": "Deine Ziele",
+            "tab_collections": [
+              "kraft-muskelaufbau",
+              "diaet-und-abnehmen",
+              "gesundheit",
+              "ausdauer",
+              "regeneration",
+              "konzentration-und-gehirnleistung"
+            ],
+            "render_logos": "render",
+            "show_cards_titles": "hide"
+          }
+        },
+        "navigation_tab_axXazX": {
+          "type": "navigation_tab",
+          "settings": {
+            "title_tab": "Unsere Linien",
+            "tab_collections": [
+              "peak-performance",
+              "peak-active",
+              "peak-unlimited",
+              "peak-life",
+              "peak-e-sports",
+              "hbn-supplements-1"
+            ],
+            "render_logos": "render",
+            "show_cards_titles": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "navigation_tab_P4zBci",
+        "navigation_tab_axXazX"
+      ],
+      "settings": {
+      }
+    },
+    "info-content-card": {
+      "type": "info-content-card-section",
+      "settings": {
+        "section_title": "PEAK Elite Club",
+        "section_description": "<p>Stammkunden werden bei uns belohnt mit unserem PEAK Bonuspunkte-Programm! Wir möchten uns für Deine Treue auf diese Art bedanken und Deinen geschätzten Einkauf bei uns honorieren.Sammele mit jedem Deiner Einkäufe in unserem Online-Shop PEAK Bonuspunkte und sichere Dir attraktive Bonusartikel! Dabei entspricht 1 € Bestellwert 100 Punkten. Es gilt der Betrag nach Abzug von Rabatten. Versandkosten werden auch nicht berücksichtigt.<\/p>",
+        "section_url_title": "Mehr Erfanren",
+        "section_cta_url": "shopify:\/\/collections\/peak-unlimited",
+        "section_image_desktop": "shopify:\/\/shop_images\/collection_banner.png",
+        "section_image_mobile": "shopify:\/\/shop_images\/collection_banner_mobile.png"
+      }
+    },
+    "testimonials_slider_dTpD4C": {
+      "type": "testimonials-slider",
+      "blocks": {
+        "slider_testimonial_mWXY7X": {
+          "type": "slider_testimonial",
+          "settings": {
+            "card_image": "shopify:\/\/shop_images\/BANNER_3.png",
+            "card_text": "Die Auswahl an Produkten ist beeindruckend. Egal, was man sucht, hier findet man es. Zudem sind die Preise fair und die Qualität stimmt. Absolut empfehlenswert.",
+            "card_author": "Lisa"
+          }
+        },
+        "slider_testimonial_Vhj4y9": {
+          "type": "slider_testimonial",
+          "settings": {
+            "card_image": "shopify:\/\/shop_images\/tights-crop-top-2_1920x1920_b027f67c-3a36-4ea1-bed5-8065cd9956e8.jpg",
+            "card_text": "Der Bestellvorgang ist sehr benutzerfreundlich und unkompliziert. Innerhalb weniger Minuten war alles erledigt. Auch die Bezahloptionen sind vielfältig und sicher.",
+            "card_author": "Laura"
+          }
+        },
+        "slider_testimonial_yipMgC": {
+          "type": "slider_testimonial",
+          "settings": {
+            "card_image": "shopify:\/\/shop_images\/product-banner-mobile.png",
+            "card_text": "Meine Bestellung kam in einer sehr sicheren und umweltfreundlichen Verpackung an. Nichts war beschädigt, und alles war ordentlich verpackt. Das fand ich super!",
+            "card_author": "Mark"
+          }
+        },
+        "slider_testimonial_3zyrTc": {
+          "type": "slider_testimonial",
+          "settings": {
+            "card_image": "shopify:\/\/shop_images\/trainer_1.png",
+            "card_text": "Der Kundenservice ist wirklich hervorragend. Ich hatte eine Frage zu meiner Bestellung und erhielt sofort eine freundliche und hilfreiche Antwort. So sollte es immer sein!",
+            "card_author": "Thomas"
+          }
+        },
+        "slider_testimonial_yKAbPc": {
+          "type": "slider_testimonial",
+          "settings": {
+            "card_image": "shopify:\/\/shop_images\/trainer_4.png",
+            "card_text": "Der Versand war unglaublich schnell und zuverlässig. Meine Bestellung war innerhalb von zwei Tagen bei mir. Ich bin sehr zufrieden mit dem Service.",
+            "card_author": "Tom"
+          }
+        }
+      },
+      "block_order": [
+        "slider_testimonial_mWXY7X",
+        "slider_testimonial_Vhj4y9",
+        "slider_testimonial_yipMgC",
+        "slider_testimonial_3zyrTc",
+        "slider_testimonial_yKAbPc"
+      ],
+      "settings": {
+        "section_title": "das sagen unsere athleten"
+      }
+    },
+    "contact-us-banner": {
+      "type": "contact-us-banner-section",
+      "settings": {
+        "url_section": "shopify:\/\/collections\/creatin",
+        "title_section": "du hast noch fragen?",
+        "subtitle_section": "Dann lass dich jetzt gerne von Till oder Jana beraten. Wir stehen dir für alle Informationen zur Seite",
+        "button_txt": "kontaktiere uns",
+        "section_img": "shopify:\/\/shop_images\/question-svg.svg"
+      }
+    },
+    "badges": {
+      "type": "badges-section",
+      "blocks": {
+        "badge_card_PrFAAk": {
+          "type": "badge_card",
+          "settings": {
+            "badge_image": "shopify:\/\/shop_images\/delivery-svg.svg",
+            "badge_title": "Gratis Versand",
+            "badge_subtitle": "In 1-3 Werktagen mit DHL bei dir zu Hause"
+          }
+        },
+        "badge_card_DkBkT6": {
+          "type": "badge_card",
+          "settings": {
+            "badge_image": "shopify:\/\/shop_images\/king-svg.svg",
+            "badge_title": "Kunde ist König",
+            "badge_subtitle": "Wir freuen uns auf deine Anfrage und antworten so schnell wie möglich"
+          }
+        },
+        "badge_card_GDQJjA": {
+          "type": "badge_card",
+          "settings": {
+            "badge_image": "shopify:\/\/shop_images\/payment-svg.svg",
+            "badge_title": "Flexibel zahlen",
+            "badge_subtitle": "Zahle sicher und flexibel mit Klarna, Paypal und Co"
+          }
+        },
+        "badge_card_YpwPfw": {
+          "type": "badge_card",
+          "settings": {
+            "badge_image": "shopify:\/\/shop_images\/like-svg.svg",
+            "badge_title": "Ganz ohne Risiko",
+            "badge_subtitle": "Top Bewertungen und 30 Tage Zufriedenheitsgarantie"
+          }
+        }
+      },
+      "block_order": [
+        "badge_card_PrFAAk",
+        "badge_card_DkBkT6",
+        "badge_card_GDQJjA",
+        "badge_card_YpwPfw"
+      ],
+      "settings": {
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "featured_collection",
+    "collections-tabs-navigation",
+    "info-content-card",
+    "testimonials_slider_dTpD4C",
+    "contact-us-banner",
+    "badges"
+  ]
+}

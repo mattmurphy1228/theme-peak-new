@@ -1,0 +1,441 @@
+.customer-login__wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper {
+  padding: 24px 24px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 24px;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-logo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border-bottom: 1px solid var(--Grey, #B1B1B1);
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__login-form-title {
+  color: var(--Black, #212121);
+  /* 320/H2 */
+  font-family: Kanit;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 23.4px */
+  text-transform: uppercase;
+  text-align: center;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form .field__container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form .field__container label {
+  color: var(--Black, #212121);
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 170%; /* 23.8px */
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form .field__container input {
+  width: 100%;
+  height: 54px;
+  padding: 9px var(--font-size-xsmall-text, 12px);
+  border-radius: 5px;
+  border: 1px solid var(--Grey, #B1B1B1);
+  background: var(--White, #FFF);
+  color: var(--Dark-grey, #7B7B7B);
+  /* 320/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .login__forgot-password {
+  color: var(--Dark-grey, #7B7B7B);
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+  text-decoration-line: underline;
+}
+.customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .login__btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: var(--color-background_gradient_2);
+  height: 48px;
+  border-radius: 5px;
+  color: var(--Black, #212121);
+  text-align: center;
+  /* 1920/H4 */
+  font-family: Kanit;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 19.5px */
+  text-transform: uppercase;
+}
+.customer-login__wrapper .customer-register__register-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-mobile {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 24px;
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-mobile .customer-register__title {
+  color: var(--Dark-grey, #7B7B7B);
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-mobile .customer-register__btn {
+  display: flex;
+  height: 48px;
+  padding: 15px 38px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  border: 1px solid var(--Dark-grey, #7B7B7B);
+  color: var(--Black, #212121);
+  text-align: center;
+  /* 320/H4 */
+  font-family: Kanit;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 15.6px */
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form {
+  display: none;
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-text {
+  display: flex;
+  padding: 24px 24px;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  background: var(--Light-grey, #F8F8F8);
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-text .customer-register__register-text-title {
+  color: var(--Black, #212121);
+  text-align: center;
+  width: 100%;
+  /* 320/H1 */
+  font-family: Kanit;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%; /* 26px */
+  text-transform: uppercase;
+}
+.customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-text .customer-register__register-text-paragraph {
+  color: var(--Black, #212121);
+  padding-left: 16px;
+  /* 320/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  width: 100%;
+  line-height: 170%; /* 23.8px */
+}
+.customer-login__wrapper .errors, .customer-login__wrapper .form__message {
+  font-size: 16px;
+  font-family: Kanit;
+}
+.customer-login__wrapper .errors *, .customer-login__wrapper .form__message * {
+  font-size: 16px;
+  font-family: Kanit;
+}
+
+@media screen and (min-width: 960px) {
+  .customer-login__wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 84px;
+    padding-bottom: 84px;
+    gap: 80px;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper {
+    padding: 0;
+    width: 100%;
+    display: flex;
+    align-items: unset;
+    flex-direction: row;
+    gap: unset;
+    justify-content: space-between;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-logo {
+    width: calc(50% - 32px);
+    height: 386px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: unset;
+    gap: 24px;
+    width: calc(50% - 32px);
+    padding: 0;
+    border-bottom: unset;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__login-form-title {
+    color: var(--Black, #212121);
+    /* 1920/H2 */
+    font-family: Kanit;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 31.2px */
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form .field__container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form .field__container label {
+    color: var(--Black, #212121);
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .customer-login__form .field__container input {
+    width: 100%;
+    height: 54px;
+    padding: 9px var(--font-size-xsmall-text, 12px);
+    border-radius: 5px;
+    border: 1px solid var(--Grey, #B1B1B1);
+    background: var(--White, #FFF);
+    color: var(--Dark-grey, #7B7B7B);
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .login__forgot-password {
+    color: var(--Dark-grey, #7B7B7B);
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+    text-decoration-line: underline;
+  }
+  .customer-login__wrapper .customer-login__login-form-wrapper .customer-login__login-form .login__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background: var(--color-background_gradient_2);
+    height: 54px;
+    padding: 15px 38px;
+    border-radius: 5px;
+    color: var(--Black, #212121);
+    text-align: center;
+    /* 1920/H4 */
+    font-family: Kanit;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 19.5px */
+    text-transform: uppercase;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: unset;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-mobile {
+    display: none;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form {
+    display: flex;
+    flex-direction: column;
+    align-items: unset;
+    gap: 16px;
+    width: calc(50% - 32px);
+    padding: 0;
+    border-bottom: unset;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .customer-register-custom__form-title {
+    color: var(--Black, #212121);
+    /* 1920/H2 */
+    font-family: Kanit;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 31.2px */
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .custom__form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .custom__form form {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .custom__form .field__container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .custom__form .field__container label {
+    color: var(--Black, #212121);
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .custom__form .field__container input {
+    width: 100%;
+    height: 54px;
+    padding: 9px var(--font-size-xsmall-text, 12px);
+    border-radius: 5px;
+    border: 1px solid var(--Grey, #B1B1B1);
+    background: var(--White, #FFF);
+    color: var(--Dark-grey, #7B7B7B);
+    /* 1920/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 170%; /* 27.2px */
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .register__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background: var(--color-background_gradient_2);
+    height: 54px;
+    padding: 15px 38px;
+    border-radius: 5px;
+    color: var(--Black, #212121);
+    text-align: center;
+    /* 1920/H4 */
+    font-family: Kanit;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 19.5px */
+    text-transform: uppercase;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register-custom__form .register__privacy-data {
+    color: var(--Dark-grey, #7B7B7B);
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%; /* 22.4px */
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-text {
+    display: flex;
+    padding: 48px;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: calc(50% - 32px);
+    border-radius: 10px;
+    border: 1px solid var(--Grey, #B1B1B1);
+    background: linear-gradient(270deg, #FFF 0%, #F7F6F2 100%);
+    height: fit-content;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-text .customer-register__register-text-title {
+    color: var(--Black, #212121);
+    text-align: left;
+    /* 1920/H1 */
+    font-family: Kanit;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%; /* 41.6px */
+    text-transform: uppercase;
+  }
+  .customer-login__wrapper .customer-register__register-form-wrapper .customer-register__register-text .customer-register__register-text-paragraph {
+    color: var(--Black, #212121);
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%; /* 22.4px */
+    width: 100%;
+  }
+}

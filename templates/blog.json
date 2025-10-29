@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "blocks": {
+        "block_block_cjHx6f": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "bodybuilding-muskelaufbau"
+          }
+        },
+        "block_block_kRXdHP": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "diaet-und-abnehmen"
+          }
+        },
+        "block_block_jWKbLd": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "ernaehrung-und-gesundheit"
+          }
+        },
+        "block_block_MWrmWe": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "muskelaufbau"
+          }
+        },
+        "block_block_XnWMPB": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "proteine"
+          }
+        },
+        "block_block_wFPRjR": {
+          "type": "block_block",
+          "settings": {
+            "blog_id": "rezepte"
+          }
+        }
+      },
+      "block_order": [
+        "block_block_cjHx6f",
+        "block_block_kRXdHP",
+        "block_block_jWKbLd",
+        "block_block_MWrmWe",
+        "block_block_XnWMPB",
+        "block_block_wFPRjR"
+      ],
+      "settings": {
+        "title_section": "PEAK BLOG",
+        "section_banner": "shopify:\/\/shop_images\/BANNER_4.png",
+        "description_card_title": "Welcome to our PEAK Blog!",
+        "description_card_content": "<p>Links kannst Du zwischen den sieben Kategorien Supplements, Ernährung & Gesundheit, Diät & Abnehmen, Bodybuilding & Muskelaufbau, Training, Rezepte sowie Verschiedenes wählen. Finde so interessante Beiträge, Praxis-Tipps und hilfreiche Informationen.\u2028<\/p><p><\/p><p><\/p><p>\u2028Viel Spaß beim Stöbern!<\/p>",
+        "description_card_img": "shopify:\/\/shop_images\/Ebene_1_ba364e27-aba7-4029-b689-895a3ab2ce3e.svg"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

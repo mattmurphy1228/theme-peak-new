@@ -1,0 +1,144 @@
+{{ 'scroll-cards-section.css' | asset_url | stylesheet_tag }}
+<scroll-cards-component>
+  <div class="scroll_cards_container">
+    <{{ section.settings.title_header_type }} class="title_section">
+      {{- section.settings.section_title -}}
+    </{{ section.settings.title_header_type }}>
+    <div class="main_section">
+      <div class="slider_cards_section">
+        <div class="arrow_left_container"><img src="{{ "arrow_left.png" | asset_url }}" width="29" height="55"></div>
+        <div class="slider_container">
+          <div class="render_container">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  {% render block %}
+                {%- when 'card_block' -%}
+                  <div
+                    class="inner_text_container"
+                    {% if forloop.index > 1 %}
+                      style="display:none;"
+                    {% endif %}
+                  >
+                    <div class="text_p">
+                      {{ block.settings.paragraph }}
+                    </div>
+                    <span class="text_span"> {{ block.settings.name_card }}</span>
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+          <div class="cards_container">
+            <div class="cards_container_wrapper">
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {% render block %}
+                  {%- when 'card_block' -%}
+                    <div
+                      id="card_item--{{ forloop.index }}"
+                      class="card_item {% if forloop.index == 1 %} active_card{% endif %}"
+                    >
+                      <div class="gradient_overlay"></div>
+                      <img
+                        class="lazyload"
+                        data-src="{{ block.settings.card_img  | image_url}}"
+                        width="233"
+                        height="348"
+                        alt="coach"
+                      >
+                    </div>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+          </div>
+          <div class="toggle_scroll_container">
+            <div class="toggle_btn active_toggle"></div>
+            <div class="toggle_btn"></div>
+            <div class="toggle_btn"></div>
+          </div>
+        </div>
+        <div class="arrow_right_container"><img src="{{ "arrow_right.png" | asset_url }}" width="29" height="55"></div>
+      </div>
+      <div class="progress_bar">
+        <div class="progress_wrapper"><div class="progress"></div></div>
+      </div>
+    </div>
+  </div>
+</scroll-cards-component>
+<script src="{{ 'scroll-cards-section.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Scroll Cards Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "default": "das sagen unsere athleten",
+      "label": "Title"
+    },
+    {
+      "type": "select",
+      "id": "title_header_type",
+      "label": "Title Header Type",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Card Item Block",
+      "type": "card_block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name_card",
+          "label": "Name Card",
+          "default": "DANNY"
+        },
+        {
+          "type": "richtext",
+          "id": "paragraph",
+          "label": "Card Paragraph"
+        },
+        {
+          "type": "image_picker",
+          "id": "card_img",
+          "label": "Card Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Scroll Cards Section"
+    }
+  ]
+}
+{% endschema %}

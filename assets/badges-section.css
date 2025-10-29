@@ -1,0 +1,97 @@
+.badges__container {
+  width: 100vw;
+  display: flex;
+  padding: 48px 0;
+  background: var(--Black, #212121);
+}
+.badges__container .badges__wrapper {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+.badges__container .badges__wrapper .badges__badge-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  max-width: 600px;
+}
+.badges__container .badges__wrapper .badges__badge-card .badges__badge-card-image {
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+}
+.badges__container .badges__wrapper .badges__badge-card .badges__badge-card-title {
+  color: var(--White, #FFF);
+  text-align: center;
+  /* 320/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 170%; /* 23.8px */
+}
+.badges__container .badges__wrapper .badges__badge-card .badges__badge-card-subtitle {
+  color: var(--Grey, #B1B1B1);
+  text-align: center;
+  /* 320/Paragraph */
+  font-family: Kanit;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 170%; /* 23.8px */
+}
+
+@media (min-width: 960px) {
+  .badges__container {
+    width: 100vw;
+    display: flex;
+    padding: 48px 0;
+    background: var(--Black, #212121);
+    justify-content: center;
+  }
+  .badges__container .badges__wrapper {
+    display: flex;
+    width: 100%;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-between;
+    max-width: 1211px;
+  }
+  .badges__container .badges__wrapper .badges__badge-card {
+    flex: 1;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .badges__container .badges__wrapper .badges__badge-card .badges__badge-card-image {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+  }
+  .badges__container .badges__wrapper .badges__badge-card .badges__badge-card-title {
+    color: var(--White, #FFF);
+    text-align: center;
+    /* 320/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 170%; /* 23.8px */
+  }
+  .badges__container .badges__wrapper .badges__badge-card .badges__badge-card-subtitle {
+    color: var(--Grey, #B1B1B1);
+    text-align: center;
+    /* 320/Paragraph */
+    font-family: Kanit;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 23.8px */
+  }
+}

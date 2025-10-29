@@ -1,0 +1,118 @@
+{% comment %}
+  Renders product variant-picker
+
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - index: {Integer} passing the index of the product variant picker in the product form.
+  - product_form_id: {String} Id of the product form to which the variant picker is associated.
+  Usage:
+  {% render 'product-variant-mobile-custom', product: product, block: block, product_form_id: product_form_id %}
+{% endcomment %}
+
+{%- unless product.has_only_default_variant -%}
+  <variant-selects
+    id="variant-selects-{{ section.id }}-{{ index }}"
+    data-section="{{ section.id }}"
+    {{ block.shopify_attributes }}
+    class="options_wrapper_container"
+    style="--background-url: url({{ 'arrow_down.svg' | asset_url }})"
+    {% if private_event_id %}
+    private-event-id = "{{ private_event_id }}"
+    {% endif %}
+  >
+    {%- for option in product.options_with_values -%}
+      {%- if option.name == 'Geschmack' -%}
+        <fieldset class="js product-form__input option-rows"  {% if option.values.size > 3 %} style="overflow-y: hidden;"{% endif %}>
+          {%- for value in option.values -%}
+            {%- capture input_name -%}
+            {{ option.name }}-{{ option.position }}-{{ index }}-custom
+            {%- endcapture -%}
+            {%- capture input_id -%}
+            {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}-{{ index }}-custom
+            {%- endcapture -%}
+            {%- capture input_dataset -%}
+              data-product-url="{{ value.product_url }}"
+              data-option-value-id="{{ value.id }}"
+            {%- endcapture -%}
+             <div class="option-row">
+              <input
+                type="radio"
+                id="{{ input_id }}"
+                name="{{ input_name | escape }}"
+                value="{{ value | escape }}"
+                form="{{ product_form_id }}"
+                {% if value.selected %}
+                  checked
+                {% endif %}
+                {% if option_disabled %}
+                  class="disabled"
+                {% endif %}
+                {{ input_dataset }}
+              >
+              <label class="{{ input_id }} {% if value.selected %} active-choice{% endif %}" for="{{ input_id }}" >
+                <span class="value_label">
+                  {{ value -}}
+                  {{ label_unavailable }}
+                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M11.3333 3.73334L4.91667 10.15L2 7.23334" stroke="#212121" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+              </label>
+            </div>
+          {% endfor %}   
+        </fieldset>
+        {% if option.values.size > 3 %}
+        <span class="options-rows__see-more-btn">{{ 'products.facets.show_more' | t }}</span>
+        {% endif %}
+      {% else %}
+        <fieldset class="js product-form__input option-pills">
+          {%- for value in option.values -%}
+            {% liquid 
+              assign option_disabled = true
+              if value.available
+                assign option_disabled = false
+              endif
+            %}
+            {%- capture input_name -%}
+            {{ option.name }}-{{ option.position }}-{{ index }}-custom
+            {%- endcapture -%}
+            {%- capture input_id -%}
+            {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}-{{ index }}-custom
+            {%- endcapture -%}
+            {%- capture input_dataset -%}
+              data-product-url="{{ value.product_url }}"
+              data-option-value-id="{{ value.id }}"
+            {%- endcapture -%}
+             <div class="option-pill">
+              <input
+                type="radio"
+                id="{{ input_id }}"
+                name="{{ input_name | escape }}"
+                value="{{ value | escape }}"
+                form="{{ product_form_id }}"
+                {% if value.selected %}
+                  checked  
+                {% endif %}
+                {% if option_disabled %}
+                  class="disabled"
+                {% endif %}
+                {{ input_dataset }}
+              >
+              <label class="{{ input_id }} {% if value.selected %} active-choice-pill{% endif %}" for="{{ input_id }}" >
+                <span class="value_label">
+                  {{ value -}}
+                  {{ label_unavailable }}
+                </span>
+                 
+              </label>
+            </div>
+          {% endfor %}
+        </fieldset> 
+      {% endif %}
+    {%- endfor -%}
+    <script type="application/json" data-selected-variant>
+      {{ product.selected_or_first_available_variant | json }}
+    </script>
+  </variant-selects>
+{%- endunless -%}

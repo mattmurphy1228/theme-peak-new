@@ -1,0 +1,340 @@
+{{ 'search-section.css' | asset_url | stylesheet_tag }}
+{% assign not_empty_result = false %}
+{% assign product_count = 0 %}
+{% for p in search.results %}
+  {% if p.object_type == 'product' %}
+    {% assign product_count = product_count | plus: 1 %}
+    {% assign not_empty_result = true %}
+  {% endif %}
+{% endfor %}
+<search-page-component>
+  <div class="search_page_container">
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+      <symbol id="icon-reset" class="icon icon-close" fill="none" viewBox="0 0 18 18" stroke="currentColor">
+        <circle r="8.5" cy="9" cx="9" stroke-opacity="0.2"></circle>
+        <path d="M6.82972 6.82915L1.17193 1.17097" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"></path>
+        <path d="M1.22896 6.88502L6.77288 1.11523" stroke-linecap="round" stroke-linejoin="round" transform="translate(5 5)"></path>
+      </symbol>
+
+      <symbol id="icon-close" class="icon icon-close" fill="none" viewBox="0 0 18 17">
+        <path d="M.865 15.978a.5.5 0 00.707.707l7.433-7.431 7.579 7.282a.501.501 0 00.846-.37.5.5 0 00-.153-.351L9.712 8.546l7.417-7.416a.5.5 0 10-.707-.708L8.991 7.853 1.413.573a.5.5 0 10-.693.72l7.563 7.268-7.418 7.417z" fill="currentColor">
+      </path></symbol>
+    </svg>
+    <div class="search_wrapper">
+      <{{ section.settings.search_header_type }} class="search_title"
+        >SUCHERGEBNISSE</{{ section.settings.search_header_type }}
+      >
+      <div class="search_bar_container">
+        <div class="search_bar">
+          <div class="input_search_container">
+            <input type="text" id="search" placeholder="Suchen">
+            <div class="remove_search_btn">
+              <svg class="icon icon-close" aria-hidden="true" focusable="false">
+                <use xlink:href="#icon-reset">
+                </use>
+              </svg>
+            </div>
+            <a class="loop_search_btn">
+              <svg class="icon icon-search" aria-hidden="true" focusable="false">
+                <path d="M5.05225 8.55888C5.30941 5.98174 6.4629 3.84945 8.44607 2.20143C12.1158 -0.847779 17.5238 -0.78396 21.1306 2.7345C24.3818 5.90666 24.99 10.938 22.3376 14.8412C20.972 16.8515 19.0818 18.1758 16.7138 18.7323C13.7095 19.439 10.9802 18.7708 8.47892 16.8637C8.42448 16.9435 8.38224 17.0317 8.31748 17.0974C6.16538 19.2522 4.01139 21.4061 1.85741 23.5581C1.77481 23.6407 1.69128 23.7242 1.59836 23.7946C1.04462 24.2169 0.245906 23.9579 0.0459931 23.2925C-0.0863432 22.8514 0.0788426 22.5051 0.388566 22.1963C2.56038 20.0284 4.72939 17.8567 6.9012 15.6887C6.9669 15.623 7.05231 15.5789 7.14147 15.5151C5.51496 13.4194 4.79696 11.1257 5.05319 8.55982L5.05225 8.55888ZM14.4913 17.0017C18.6763 16.9885 21.9772 13.6193 21.9838 9.50865C21.9904 5.38391 18.62 2.01467 14.4932 2.01561C10.3673 2.01561 6.99318 5.38766 6.99506 9.50677C6.996 13.6249 10.3701 17.0139 14.4922 17.0007L14.4913 17.0017Z" fill="black"></path>
+              </svg>
+            </a>
+            <div class="search_results_container">
+              <svg class="spinner" viewBox="0 0 50 50">
+                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+              </svg>
+              <div class="main_search_results_container">
+                <div class="suggestions_search_results">
+                  <div class="suggestions_wrapper">
+                    <h2 class="title_search_section">Suchvorschläge</h2>
+                    <div class="links_search_section"></div>
+                  </div>
+                </div>
+                <div class="products_suggestions_container">
+                  <h2 class="title_search_section">Produktvorschläge</h2>
+                  <div class="links_search_section"></div>
+                </div>
+              </div>
+              <a class="footer_search_container">
+                <span class="search_term"></span>
+                <svg
+                  viewBox="0 0 14 10"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                  class="icon icon-arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M8.537.808a.5.5 0 01.817-.162l4 4a.5.5 0 010 .708l-4 4a.5.5 0 11-.708-.708L11.793 5.5H1a.5.5 0 010-1h10.793L8.646 1.354a.5.5 0 01-.109-.546z" fill="currentColor">
+                  </path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {%- if not_empty_result -%}
+      <div class="main_search_page_section">
+        <div class="filter_container">
+          <script type="application/json" id="products-json">
+            [
+                {% for p in search.results %}
+                    {% if p.object_type == 'product' %}
+                        {
+                            "product": {{ p |  json }}
+                        }{% if forloop.last %}{% else %},{% endif %}
+                    {% endif %}
+                {% endfor %}
+            ]
+          </script>
+          <{{ section.settings.filter_header_type }} class="title_filter">
+            {{- section.settings.filter_txt -}}
+          </{{ section.settings.filter_header_type }}>
+          <div class="filter_tab_container"></div>
+        </div>
+
+        <div class="sorting_container">
+          <script type="application/json" id="filters-json">
+            [
+                {% for filter in search.filters %}
+                {
+                    "filter": "{{ filter.label }}"
+                }{% if forloop.last %}{% else %},{% endif %}
+                {% endfor %}
+            ]
+          </script>
+          <div class="sorting_container_wrapper">
+            <div class="all_filters">
+              <div class="all_filters_drawer_container">
+                <div class="overlay_dark"></div>
+                <div class="drawer_filter_containre">
+                  <div class="drawer_filter_header">
+                    <div class="drawer_header_main_content">
+                      <div class="textual_content">
+                        <span class="header_title">Filtern</span>
+                        <span class="product_total">{{ product_count }} Produkte</span>
+                      </div>
+                      <img
+                        class="x_icon_filter_drawer"
+                        width=""
+                        height=""
+                        src="{{ "x_drawer_filter.png" | asset_url }}"
+                      >
+                    </div>
+                  </div>
+                  <div class="filter_options_container">
+                    <div class="filter_title_options_container">
+                      <div class="drawer_filter_wrapper">
+                        <div class="drawer_filter_item">
+                          <span class="filter_item_title">Preis</span>
+                          <img class="arrow_dawn" src="{{ "arrow_dawn.png" | asset_url }}" width="" height="">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="render_options_filter_container">
+                    <div class="rendered_options_wrapper"></div>
+                    <div class="drawer_filter_footer">
+                      <div class="remove_all_filters_btn">Löschen</div>
+                      <div class="filter_button">Anwenden</div>
+                    </div>
+                  </div>
+                  <div class="drawer_filter_footer">
+                    <div class="remove_all_filters_btn">Alle entfernen</div>
+                    <div class="filter_button">Anwenden</div>
+                  </div>
+                </div>
+              </div>
+              <img src="{{ "filter_icon.png" | asset_url }}" width="" height="">
+              <span class="all_filters_txt">{{ 'products.facets.filter_and_sort' | t }}</span>
+            </div>
+            <div class="sorting">
+              <div class="drop_down_container">
+                <a class="sort_link" url="sort_by=manual">Ausgewählt</a>
+                <a class="sort_link" url="sort_by=best-selling">meistverkauft</a>
+                <a class="sort_link" url="sort_by=title-ascending">Alphabetisch, A-Z</a>
+                <a class="sort_link" url="sort_by=title-descending">Alphabetisch, Z-A</a>
+                <a class="sort_link" url="sort_by=price-ascending">Preis, niedrig nach hoch</a>
+                <a class="sort_link" url="sort_by=price-descending">Preis, hoch nach niedrig</a>
+                <a class="sort_link" url="sort_by=created-ascending">Datum, alt zu neu</a>
+                <a class="sort_link" url="sort_by=created-descending">Datum, neu zu alt</a>
+              </div>
+              <span>Sortieren nach </span>
+              <img src="{{ "arrow_up.png" | asset_url }}" width="" height="">
+            </div>
+          </div>
+          <div class="tags_filter">
+            {% assign active = false %}
+            {% for filter in search.filters %}
+              {%- for filter_value in filter.active_values -%}
+                {% assign active = true %}
+                <div
+                  class="filter_tag_item"
+                  href="{{ filter_value.url_to_remove }}"
+                  style="color:black;text-decoration: none;"
+                >
+                  <span class="title_tag" style="text-transform:uppercase;">
+                    {{- filter.label }}: {{ filter_value.label -}}
+                  </span>
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    width="12"
+                    height="13"
+                    class="icon icon-close-small"
+                    viewBox="0 0 12 13"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M8.48627 9.32917L2.82849 3.67098" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <path d="M2.88539 9.38504L8.42932 3.61524" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              {%- endfor -%}
+              {% if forloop.last and active %}
+                <span class="remove_all">Alle entfernen</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="slider_products_container">
+          {% for result in search.results %}
+            {% if result.object_type == 'product' %}
+              {% render 'product-card-snippet', product: result %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <p class="empty_search_message">
+        Keine Ergebnisse gefunden für "{{ search.terms }}". Überprüfe die Schreibweise oder versuche es mit einer
+        anderen Suchanfrage.
+      </p>
+    {% endif %}
+  </div>
+</search-page-component>
+
+{% style %}
+    #shopify-section-{{ section.id }} .slider_products_container{
+      gap:2%;{% comment %} Fix the gap to be able to calculate the required widths to fill the container{% endcomment %}
+    }
+    #shopify-section-{{ section.id }} .product_card_container{
+      margin-top:2%;
+      width: calc((100% - (2% * ({{ section.settings.product_view_desktop }} - 1))) / {{ section.settings.product_view_desktop }});
+    }
+
+    #shopify-section-{{ section.id }} .tab_filter_item , #shopify-section-{{ section.id }} .btn_cta{
+      border-radius: {{ settings.buttons_radius }}px !important;
+    }
+  @media screen and (max-width: 550px) {
+    #shopify-section-{{ section.id }} .slider_products_container{
+      gap:2%;{% comment %} Fix the gap to be able to calculate the required widths to fill the container{% endcomment %}
+    }
+    #shopify-section-{{ section.id }} .product_card_container{
+      width: calc((100% - (2% * ({{ section.settings.product_view_mobile }} - 1))) / {{ section.settings.product_view_mobile }});
+    }
+  }
+{% endstyle %}
+<script src="{{ 'search-section.js' | asset_url }}" defer></script>
+{% schema %}
+{
+  "name": "Search Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "filter_txt",
+      "default": "filtere deine auswahl",
+      "label": "Filter Title"
+    },
+    {
+      "type": "select",
+      "id": "filter_header_type",
+      "label": "Filter Title header Type",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "search_header_type",
+      "label": "Search Title header Type",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "id": "product_view_desktop",
+      "default": 4,
+      "label": "Select products to show Desktop"
+    },
+    {
+      "type": "range",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "id": "product_view_mobile",
+      "default": 2,
+      "label": "Select products to show Mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Search Section"
+    }
+  ]
+}
+{% endschema %}
